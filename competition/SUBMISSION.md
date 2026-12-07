@@ -10,7 +10,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Category (optimization tracks): data-processing
 - Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
+- Team lead: @liverHawk
 - Branch of the public fork that holds the final code: opt-gemma
 
 ## What changed and why
