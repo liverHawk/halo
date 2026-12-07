@@ -78,6 +78,11 @@ truncates each document to `--max_length` (reserving the last slot for the appen
 `--pack_sequences` is set. It leaves a document with no text or no token out inside the tokenize step,
 so a text bake runs no filter step.
 
+Where nothing past `--max_length` ids reaches the artifact (unpacked, or packed with `bfd`), the text bake
+encodes only the head of a long document, cut at a space no vocabulary entry spans. It does so for a BPE
+tokenizer that reads the text as one word with spaces written as `▁`, as Gemma's does, and encodes any other
+tokenizer's documents whole.
+
 If dropping empties a split the script raises and names the usual cause: a wrong
 `--conversation_field`, or an `--assistant_message_template` that does not match the rendered
 assistant turn. The same two causes are caught again after the label bake, where a probe of the first

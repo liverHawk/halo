@@ -183,6 +183,8 @@ def _row_processor(
             text_field=config.text_field,
             append_eos=config.append_eos,
             truncate=not config.pack_sequences,
+            # ``bfd`` cuts a packed document at max_length; ``bfd_split`` and ``wrapped`` keep its tail.
+            overflow_discarded=not config.pack_sequences or config.packing_strategy == "bfd",
         )
     return build_chat_row_processor(
         tokenizer=tokenizer,

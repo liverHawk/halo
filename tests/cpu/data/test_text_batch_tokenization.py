@@ -2,13 +2,13 @@
 
 import pytest
 from datasets import Dataset
-from tokenizers import Tokenizer, models, pre_tokenizers
+from tokenizers import Tokenizer, models, normalizers, pre_tokenizers
 from transformers import PreTrainedTokenizerFast
 
 from halo.data.pipeline.text_rows import TEXT_ROW_FEATURES, build_text_batch_processor
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.tokenization import tokenize_dataset
-from halo.model_loading.tokenizer_backend import encode_text_batch
+from halo.model_loading.tokenizer_backend import encode_text_batch, find_cut_blockers
 
 _TEXTS = ["a b c d e", "e <eos> a", "unknown words a", "b"]
 
@@ -67,6 +67,37 @@ def test_baked_text_split_types_and_rows_when_whole_batches_are_dropped(num_proc
     tokenized = tokenize_dataset(Dataset.from_dict({"text": [""] * 2000 + ["a b"] * 5}), _tokenizer(), config)
     assert tokenized.features == TEXT_ROW_FEATURES
     assert tokenized["input_ids"][:] == [[2, 3, 1]] * 5
+
+
+def _bpe_tokenizer():
+    """A one-word BPE over ``▁``-spelled spaces whose only token spanning a space opens with ``>``."""
+    chars = ["<unk>", "<eos>", "▁", "a", "b", ">"]
+    merges = [("a", "b"), ("▁", "ab"), (">", "▁")]
+    vocab = {token: i for i, token in enumerate(chars + ["".join(pair) for pair in merges])}
+    backend = Tokenizer(models.BPE(vocab, merges, unk_token="<unk>"))
+    backend.normalizer = normalizers.Replace(" ", "▁")
+    return PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="<unk>", eos_token="<eos>")
+
+
+def test_cut_blockers():
+    assert find_cut_blockers(_bpe_tokenizer()) == frozenset({">"})
+    assert find_cut_blockers(_tokenizer()) is None
+
+
+@pytest.mark.parametrize("filler", ["ab ", "> ", "a   ", "b", "ab> ab "])
+def test_cutting_long_documents_keeps_the_ids_that_survive_max_length(filler):
+    tokenizer, max_length = _bpe_tokenizer(), 8
+    texts = [filler * 100, "ab ab", " " * 300 + "ab " * 100]
+    process = build_text_batch_processor(tokenizer, max_length, truncate=False, overflow_discarded=True)
+    full = build_text_batch_processor(tokenizer, max_length, truncate=False)
+    cut_ids, full_ids = process({"text": texts})["input_ids"], full({"text": texts})["input_ids"]
+    assert [ids[:max_length] for ids in cut_ids] == [ids[:max_length] for ids in full_ids]
+
+
+def test_a_long_document_is_not_encoded_whole():
+    process = build_text_batch_processor(_bpe_tokenizer(), 8, truncate=False, overflow_discarded=True)
+    ids = process({"text": ["ab " * 1000]})["input_ids"][0]
+    assert 8 <= len(ids) < 100
 
 
 if __name__ == "__main__":

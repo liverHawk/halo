@@ -3,7 +3,9 @@ encoding through gigatoken's Rust encoder after verifying on a probe set that bo
 
 from __future__ import annotations
 
+import json
 import logging
+from itertools import pairwise
 from typing import Any, Literal, get_args
 
 from transformers import PreTrainedTokenizer, PreTrainedTokenizerBase
@@ -172,3 +174,29 @@ def encode_text_batch(tokenizer: PreTrainedTokenizer, texts: list[str]) -> list[
     backend = tokenizer.backend_tokenizer
     backend.encode_special_tokens = tokenizer.split_special_tokens
     return [encoding.ids for encoding in backend.encode_batch_fast(texts, add_special_tokens=False)]
+
+
+def find_cut_blockers(tokenizer: PreTrainedTokenizer) -> frozenset[str] | None:
+    """The characters after which a text must not be cut at a space, or ``None`` when no space is known to be safe.
+    Safe means the ids of the text before the cut open the ids of the whole text: a BPE that sees the text as one word
+    with spaces written as ``▁`` merges across the cut only into a vocabulary entry that spans it."""
+    if not _encodes_as_tokenizers_backend(tokenizer):
+        return None
+    backend = tokenizer.backend_tokenizer
+    model = backend.model
+    if type(model).__name__ != "BPE" or model.continuing_subword_prefix or model.end_of_word_suffix:
+        return None
+    normalizer = backend.normalizer and json.loads(backend.normalizer.__getstate__())
+    if normalizer != {"type": "Replace", "pattern": {"String": " "}, "content": "▁"}:
+        return None
+    pre_tokenizer = backend.pre_tokenizer and json.loads(backend.pre_tokenizer.__getstate__())
+    # A split on the space finds none after the normalizer.
+    if pre_tokenizer and (pre_tokenizer["type"], pre_tokenizer.get("pattern")) != ("Split", {"String": " "}):
+        return None
+    if any(token.lstrip or token.rstrip for token in tokenizer.added_tokens_decoder.values()):
+        return None
+    blockers = set()
+    for token in tokenizer.get_vocab():
+        spelled = token.replace(" ", "▁")
+        blockers.update(before for before, after in pairwise(spelled) if after == "▁" and before != "▁")
+    return frozenset(" " if char == "▁" else char for char in blockers)

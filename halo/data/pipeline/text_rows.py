@@ -20,7 +20,7 @@ from halo.data.conversation import (
     resolve_json_value,
 )
 from halo.data.pipeline.rejected_rows import build_rejection_row
-from halo.model_loading.tokenizer_backend import encode_text_batch
+from halo.model_loading.tokenizer_backend import encode_text_batch, find_cut_blockers
 from halo.models.introspection.context_window import is_bounded_length
 
 _TEXT_RENDER_KNOBS = (
@@ -30,6 +30,10 @@ _TEXT_RENDER_KNOBS = (
     "interleaved_thinking",
     *TEMPLATE_COLUMN_KNOBS,
 )
+
+# Characters kept per id of max_length when an over-long document is cut before encoding. A cut that yields too few ids
+# costs a second encode of the whole document, and a larger value cuts less.
+_CUT_CHARS_PER_ID = 6
 
 # The types datasets infers for these two columns, pinned because a batch that drops every document infers none.
 TEXT_ROW_FEATURES = Features({"input_ids": List(Value("int32")), "attention_mask": List(Value("int8"))})
@@ -157,25 +161,53 @@ def build_chat_row_processor(
     return process_row
 
 
+def _cut_text(text: str, min_chars: int, blockers: frozenset[str]) -> str:
+    """``text`` up to its first safe space at or after ``min_chars``, whole where it has none."""
+    cut = text.find(" ", min_chars)
+    while cut > 0 and (text[cut - 1] == " " or text[cut - 1] in blockers):
+        cut = text.find(" ", cut + 1)
+    return text[:cut] if cut > 0 else text
+
+
+def _encode_heads(
+    tokenizer: PreTrainedTokenizer, texts: list[str], min_ids: int, blockers: frozenset[str]
+) -> list[list[int]]:
+    """Each text's ids, or at least its first ``min_ids`` of them, encoding only the head of a long text."""
+    heads = [_cut_text(text, min_ids * _CUT_CHARS_PER_ID, blockers) for text in texts]
+    encoded = encode_text_batch(tokenizer, heads)
+    short = [i for i, ids in enumerate(encoded) if len(ids) < min_ids and len(heads[i]) < len(texts[i])]
+    for i, ids in zip(short, encode_text_batch(tokenizer, [texts[i] for i in short]), strict=True):
+        encoded[i] = ids
+    return encoded
+
+
 def build_text_batch_processor(
     tokenizer: PreTrainedTokenizer,
     max_length: int,
     text_field: str = "text",
     append_eos: bool = True,
     truncate: bool = True,
+    overflow_discarded: bool = False,
 ) -> Callable[[dict[str, list]], dict[str, list]]:
     """Batched map for raw-text (pretraining) documents, typed by :data:`TEXT_ROW_FEATURES`: a trailing EOS per
     document so packing keeps boundaries. A document with no text or no token is left out, so no filter follows the
-    map. ``truncate=False`` when packing leaves the overflow to the strategy."""
+    map. ``truncate=False`` when packing leaves the overflow to the strategy; ``overflow_discarded`` when nothing past
+    ``max_length`` ids reaches the artifact, so the tail of a long document need not be encoded."""
     eos_id = tokenizer.eos_token_id
     add_eos = append_eos and eos_id is not None
     # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
     cap = max_length - 1 if add_eos else max_length
+    blockers = find_cut_blockers(tokenizer) if overflow_discarded else None
 
     def process_batch(batch: dict[str, list]) -> dict[str, list]:
         usable = [text for text in batch.get(text_field) or () if isinstance(text, str) and text]
         input_ids = []
-        for ids in encode_text_batch(tokenizer, usable):
+        encoded = (
+            encode_text_batch(tokenizer, usable)
+            if blockers is None
+            else _encode_heads(tokenizer, usable, max_length, blockers)
+        )
+        for ids in encoded:
             if truncate and len(ids) > cap:
                 ids = ids[:cap]
             if add_eos:
