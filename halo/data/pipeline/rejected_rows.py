@@ -3,6 +3,9 @@
 import logging
 from typing import Any
 
+import numpy as np
+import pyarrow as pa
+import pyarrow.compute as pc
 from datasets import Dataset, DatasetDict
 
 from halo.data.conversation import TEXT_PART_TYPES
@@ -96,6 +99,20 @@ def is_valid_example(row: dict[str, Any], filter_field: str = "input_ids") -> bo
         return False
     mask = row.get("attention_mask")
     return mask is None or any(mask)
+
+
+def valid_token_rows(rows: pa.Table) -> pa.Array:
+    """:func:`is_valid_example` of each row of a tokenized batch, read in Arrow: the token lists never become Python
+    objects. ``input_ids`` is a list column, as is ``attention_mask`` where present."""
+    valid = pc.fill_null(pc.greater(pc.list_value_length(rows["input_ids"]), 0), False)
+    if "attention_mask" not in rows.column_names:
+        return valid.combine_chunks()
+    mask = rows["attention_mask"].combine_chunks()
+    attended = pc.fill_null(pc.not_equal(pc.list_flatten(mask), 0), False)
+    rows_attending = pc.filter(pc.list_parent_indices(mask), attended).to_numpy(zero_copy_only=False)
+    any_attended = np.zeros(len(mask), dtype=bool)
+    any_attended[rows_attending] = True
+    return pc.and_(valid, pc.or_(pc.is_null(mask), pa.array(any_attended))).combine_chunks()
 
 
 def dataset_total_size(dataset: Dataset | DatasetDict) -> int:
