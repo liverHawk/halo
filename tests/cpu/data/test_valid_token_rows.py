@@ -1,13 +1,9 @@
 """The Arrow predicate of the bake's rejection filter keeps exactly the rows ``is_valid_example`` keeps."""
 
-import sys
-
 import pyarrow as pa
 import pytest
 
 from halo.data.pipeline.rejected_rows import is_valid_example, valid_token_rows
-
-pytestmark = pytest.mark.cpu
 
 _ROWS = [
     {"input_ids": [5, 6], "attention_mask": [1, 1]},
@@ -39,4 +35,4 @@ def test_without_attention_mask():
 
 
 if __name__ == "__main__":
-    sys.exit(pytest.main([__file__, "-v"]))
+    raise SystemExit(pytest.main([__file__, "-v"]))
