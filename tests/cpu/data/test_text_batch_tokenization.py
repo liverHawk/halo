@@ -1,10 +1,13 @@
 """The batched raw-text map emits the ids a per-text tokenizer call gives, whatever state the tokenizer was left in."""
 
 import pytest
+from datasets import Dataset
 from tokenizers import Tokenizer, models, pre_tokenizers
 from transformers import PreTrainedTokenizerFast
 
-from halo.data.pipeline.text_rows import build_text_batch_processor
+from halo.data.pipeline.text_rows import TEXT_ROW_FEATURES, build_text_batch_processor
+from halo.data.preprocessed.metadata import PreprocessingConfig
+from halo.data.preprocessed.tokenization import tokenize_dataset
 from halo.model_loading.tokenizer_backend import encode_text_batch
 
 _TEXTS = ["a b c d e", "e <eos> a", "unknown words a", "b"]
@@ -40,18 +43,30 @@ def test_a_tokenizer_with_its_own_call_is_not_bypassed():
 
 
 @pytest.mark.parametrize("truncate", [False, True])
-def test_batch_processor_rows(truncate):
-    tokenizer = _tokenizer()
-    process = build_text_batch_processor(tokenizer, max_length=3, truncate=truncate)
+def test_batch_processor_leaves_rejected_documents_out(truncate):
+    process = build_text_batch_processor(_tokenizer(), max_length=3, truncate=truncate)
     result = process({"text": ["", "a b c d e", None, "b"]})
     long_ids = [2, 3, 1] if truncate else [2, 3, 4, 5, 6, 1]
-    assert result["input_ids"] == [[0], long_ids, [0], [3, 1]]
-    assert result["attention_mask"] == [[0], [1] * len(long_ids), [0], [1, 1]]
+    assert result["input_ids"] == [long_ids, [3, 1]]
+    assert result["attention_mask"] == [[1] * len(long_ids), [1, 1]]
 
 
-def test_batch_processor_missing_field_rejects_every_row():
+def test_batch_processor_drops_a_document_with_no_token():
+    process = build_text_batch_processor(_tokenizer(), max_length=3, append_eos=False)
+    assert process({"text": ["   ", "a"]})["input_ids"] == [[2]]
+
+
+def test_batch_processor_missing_field_keeps_no_row():
     process = build_text_batch_processor(_tokenizer(), max_length=3)
-    assert process({"other": ["a", "b"]})["attention_mask"] == [[0], [0]]
+    assert process({"other": ["a", "b"]}) == {"input_ids": [], "attention_mask": []}
+
+
+@pytest.mark.parametrize("num_proc", [1, 2])
+def test_baked_text_split_types_and_rows_when_whole_batches_are_dropped(num_proc):
+    config = PreprocessingConfig(model_name_or_path="fake/model", mode="text", max_length=16, num_proc=num_proc)
+    tokenized = tokenize_dataset(Dataset.from_dict({"text": [""] * 2000 + ["a b"] * 5}), _tokenizer(), config)
+    assert tokenized.features == TEXT_ROW_FEATURES
+    assert tokenized["input_ids"][:] == [[2, 3, 1]] * 5
 
 
 if __name__ == "__main__":
