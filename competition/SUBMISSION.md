@@ -9,34 +9,43 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: google/gemma-4-26B-A4B-it
 - Category (optimization tracks): data-processing
 - Reference row (optimization tracks): gemma4-26b-a4b-data-processing-cpu16
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Best-use tracks: modal
 - Team lead: @liverHawk
 - Branch of the public fork that holds the final code: opt-gemma
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+The raw-text bake of the offline dataset preparation spent its time tokenizing one document per call, filtering
+rejected rows in a second pass and pickling the tokenizer for its workers. The text map now runs in batches and encodes
+each batch with one `encode_batch_fast` call. It leaves rejected documents out itself, and chat and VLM bakes run their
+filter in Arrow. Where the tokens past `max_length` are discarded and the tokenizer is a one-word BPE such as Gemma's,
+only the head of a long document is encoded. The pickled map no longer carries a second copy of the vocabulary and merge
+tables.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+3633.3 rows/s at the base commit and 6398.8 rows/s with the change, over the whole pinned FineWeb-Edu
+sample of the reference row, 3 repeats per side. The row runs on 16 pinned CPUs and uses no GPU; the machine it ran
+on has an H100. The kit's checks on inputs, batch digests, cold launches and the whole launch passed on every repeat.
+
+- whole sample: 3633.3 to 6398.8 rows/s
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One H100 node; the command itself uses 16 CPUs and no GPU. Its duration is not measured yet.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Nothing.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Only the Gemma 4 data-processing row was measured. Encoding only the head applies without packing or with `bfd`, and
+only to a tokenizer of Gemma's structure. Chat and VLM bakes get the Arrow filter and none of the other changes.
 
 ## Acknowledgment
 
