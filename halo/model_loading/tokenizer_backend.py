@@ -3,6 +3,7 @@ encoding through gigatoken's Rust encoder after verifying on a probe set that bo
 
 from __future__ import annotations
 
+import copy
 import json
 import logging
 from itertools import pairwise
@@ -174,6 +175,18 @@ def encode_text_batch(tokenizer: PreTrainedTokenizer, texts: list[str]) -> list[
     backend = tokenizer.backend_tokenizer
     backend.encode_special_tokens = tokenizer.split_special_tokens
     return [encoding.ids for encoding in backend.encode_batch_fast(texts, add_special_tokens=False)]
+
+
+def build_encoding_tokenizer(tokenizer: PreTrainedTokenizer) -> PreTrainedTokenizer:
+    """The tokenizer to pickle into a map that only calls :func:`encode_text_batch`: where that goes straight to the
+    Rust tokenizer, a shallow copy without the vocabulary and merge tables it was built from, which a pickle would
+    write a second time; else ``tokenizer`` itself."""
+    if not _encodes_as_tokenizers_backend(tokenizer):
+        return tokenizer
+    slim = copy.copy(tokenizer)
+    for table in ("_vocab", "_merges"):
+        vars(slim).pop(table, None)
+    return slim
 
 
 def find_cut_blockers(tokenizer: PreTrainedTokenizer) -> frozenset[str] | None:

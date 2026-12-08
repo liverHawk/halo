@@ -20,7 +20,7 @@ from halo.data.conversation import (
     resolve_json_value,
 )
 from halo.data.pipeline.rejected_rows import build_rejection_row
-from halo.model_loading.tokenizer_backend import encode_text_batch, find_cut_blockers
+from halo.model_loading.tokenizer_backend import build_encoding_tokenizer, encode_text_batch, find_cut_blockers
 from halo.models.introspection.context_window import is_bounded_length
 
 _TEXT_RENDER_KNOBS = (
@@ -198,14 +198,15 @@ def build_text_batch_processor(
     # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
     cap = max_length - 1 if add_eos else max_length
     blockers = find_cut_blockers(tokenizer) if overflow_discarded else None
+    encoder = build_encoding_tokenizer(tokenizer)
 
     def process_batch(batch: dict[str, list]) -> dict[str, list]:
         usable = [text for text in batch.get(text_field) or () if isinstance(text, str) and text]
         input_ids = []
         encoded = (
-            encode_text_batch(tokenizer, usable)
+            encode_text_batch(encoder, usable)
             if blockers is None
-            else _encode_heads(tokenizer, usable, max_length, blockers)
+            else _encode_heads(encoder, usable, max_length, blockers)
         )
         for ids in encoded:
             if truncate and len(ids) > cap:

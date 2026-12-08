@@ -1,5 +1,6 @@
 """The batched raw-text map emits the ids a per-text tokenizer call gives, whatever state the tokenizer was left in."""
 
+import dill
 import pytest
 from datasets import Dataset
 from tokenizers import Tokenizer, models, normalizers, pre_tokenizers
@@ -98,6 +99,16 @@ def test_a_long_document_is_not_encoded_whole():
     process = build_text_batch_processor(_bpe_tokenizer(), 8, truncate=False, overflow_discarded=True)
     ids = process({"text": ["ab " * 1000]})["input_ids"][0]
     assert 8 <= len(ids) < 100
+
+
+def test_the_pickled_processor_leaves_the_vocabulary_tables_behind():
+    tokenizer = _tokenizer()
+    tokenizer._vocab, tokenizer._merges = {"vocab-table-marker": 0}, ["merge-table-marker"]
+    process = build_text_batch_processor(tokenizer, max_length=8)
+    payload = dill.dumps(process)
+    assert b"vocab-table-marker" not in payload and b"merge-table-marker" not in payload
+    assert dill.loads(payload)({"text": ["a b"]})["input_ids"] == [[2, 3, 1]]
+    assert tokenizer._vocab and tokenizer._merges
 
 
 if __name__ == "__main__":
