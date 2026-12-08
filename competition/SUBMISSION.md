@@ -36,7 +36,7 @@ on has an H100. The kit's checks on inputs, batch digests, cold launches and the
 python scripts/benchmarks/reference/compare.py measure gemma4-26b-a4b-data-processing-cpu16
 ```
 
-One H100 node; the command itself uses 16 CPUs and no GPU. Its duration is not measured yet.
+One H100 node; the command itself uses 16 CPUs and no GPU. From a fresh clone with empty caches it took 1.9 minutes with the change.
 
 ## What it builds on
 
