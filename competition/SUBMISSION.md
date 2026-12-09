@@ -16,19 +16,19 @@ update this file in the same commit as the manifest, and state no number here th
 ## What changed and why
 
 The raw-text bake of the offline dataset preparation spent its time tokenizing one document per call, filtering
-rejected rows in a second pass and pickling the tokenizer for its workers. The text map now runs in batches and encodes
+rejected rows in a second pass and rebuilding the tokenizer in each worker. The text map now runs in batches and encodes
 each batch with one `encode_batch_fast` call. It leaves rejected documents out itself, and chat and VLM bakes run their
 filter in Arrow. Where the tokens past `max_length` are discarded and the tokenizer is a one-word BPE such as Gemma's,
-only the head of a long document is encoded. The pickled map no longer carries a second copy of the vocabulary and merge
-tables.
+only the head of a long document is encoded. The workers are forked with the callable already built, and the pickle no longer carries a second copy of the
+vocabulary and merge tables.
 
 ## Result
 
-3633.3 rows/s at the base commit and 6398.8 rows/s with the change, over the whole pinned FineWeb-Edu
+2898.0 rows/s at the base commit and 6020.1 rows/s with the change, over the whole pinned FineWeb-Edu
 sample of the reference row, 3 repeats per side. The row runs on 16 pinned CPUs and uses no GPU; the machine it ran
 on has an H100. The kit's checks on inputs, batch digests, cold launches and the whole launch passed on every repeat.
 
-- whole sample: 3633.3 to 6398.8 rows/s
+- whole sample: 2898.0 to 6020.1 rows/s (gain 2.0774)
 
 ## How to reproduce
 

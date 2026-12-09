@@ -6,15 +6,17 @@ Address sizes:       46 bits physical, 48 bits virtual
 Byte Order:          Little Endian
 CPU(s):              32
 On-line CPU(s) list: 0-31
-Vendor ID:           GenuineIntel
+Vendor ID:           AuthenticAMD
 Model name:          unknown
-CPU family:          6
-Model:               143
+CPU family:          25
+Model:               1
 Thread(s) per core:  1
 Core(s) per socket:  32
 Socket(s):           1
 Stepping:            unknown
-BogoMIPS:            2800.00
-Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm pni pclmulqdq dtes64 ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri movdir64b fsrm md_clear serialize tsxldtrk avx512_fp16 flush_l1d arch_capabilities
+BogoMIPS:            2935.57
+Flags:               fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch topoext perfctr_core fsgsbase bmi1 avx2 smep bmi2 invpcid rdseed adx smap clwb sha_ni xsaveopt xsavec xgetbv1 vaes vpclmulqdq rdpid
+Hypervisor vendor:   KVM
+Virtualization type: full
 NUMA node(s):        1
 NUMA node0 CPU(s):   0-31
