@@ -93,6 +93,17 @@ def test_cut_blockers():
     assert find_cut_blockers(_tokenizer()) is None
 
 
+def test_cut_blockers_read_every_character_before_a_space_in_every_entry():
+    """Runs of spaces, a literal space, a newline and two blockers in one entry; a space opening an entry blocks
+    nothing."""
+    entries = ["c▁▁d▁", "e f", "▁▁", "\n▁", "▁g", "hi"]
+    vocab = {token: i for i, token in enumerate(["<unk>", "<eos>", "▁", *entries])}
+    backend = Tokenizer(models.BPE(vocab, [], unk_token="<unk>"))
+    backend.normalizer = normalizers.Replace(" ", "▁")
+    tokenizer = PreTrainedTokenizerFast(tokenizer_object=backend, unk_token="<unk>", eos_token="<eos>")
+    assert find_cut_blockers(tokenizer) == frozenset({"c", "d", "e", "\n"})
+
+
 @pytest.mark.parametrize("filler", ["ab ", "> ", "a   ", "b", "ab> ab "])
 def test_cutting_long_documents_keeps_the_ids_that_survive_max_length(filler):
     tokenizer, max_length = _bpe_tokenizer(), 8

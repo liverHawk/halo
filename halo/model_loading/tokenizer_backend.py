@@ -6,7 +6,7 @@ from __future__ import annotations
 import copy
 import json
 import logging
-from itertools import pairwise
+import re
 from typing import Any, Literal, get_args
 
 from transformers import PreTrainedTokenizer, PreTrainedTokenizerBase
@@ -33,6 +33,8 @@ _PROBE_TEXTS = (
 _MAX_SPECIAL_TOKEN_PROBES = 8
 # Shorter than every probe, so the comparison truncates; production paths encode with truncation=True.
 _TRUNCATION_PROBE_LENGTH = 4
+# A character other than ``▁`` before a ``▁``; matches never overlap on a blocker, as each ends on the ``▁`` it reads.
+_CHAR_BEFORE_SPACE = re.compile("([^▁])▁")
 
 
 def _rebuild_proxy(tokenizer: Any) -> GigatokenTokenizerProxy:
@@ -210,6 +212,6 @@ def find_cut_blockers(tokenizer: PreTrainedTokenizer) -> frozenset[str] | None:
         return None
     blockers = set()
     for token in tokenizer.get_vocab():
-        spelled = token.replace(" ", "▁")
-        blockers.update(before for before, after in pairwise(spelled) if after == "▁" and before != "▁")
+        if "▁" in token or " " in token:
+            blockers.update(_CHAR_BEFORE_SPACE.findall(token.replace(" ", "▁")))
     return frozenset(" " if char == "▁" else char for char in blockers)
