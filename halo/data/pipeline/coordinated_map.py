@@ -317,16 +317,22 @@ def _cached_map_or_filter(
     pinned = op_kwargs.get("features") if operation == "map" else None
     json_typed = operation == "map" and pinned is None and has_json_columns(dataset)
     json_pinned = pinned is not None and has_json_leaves(pinned)
-    cache_file_name = map_cache_file_name(
-        operation,
-        fn,
-        dataset,
-        desc,
-        op_kwargs,
-        cache_key_extras=cache_key_extras,
-        json_typed=json_typed or json_pinned,
-        decode_images=decode_images,
-    )
+    if _scratch_cache_dir is not None:
+        # Nothing re-reads a staging file, so the content key, whose tokenizer hash takes over half a second, buys no
+        # hit. The name stays unique per map: it is also the file a later map in the block would load and the key a
+        # forked worker finds its callable by.
+        cache_file_name = f"cache-{uuid.uuid4().hex}.arrow"
+    else:
+        cache_file_name = map_cache_file_name(
+            operation,
+            fn,
+            dataset,
+            desc,
+            op_kwargs,
+            cache_key_extras=cache_key_extras,
+            json_typed=json_typed or json_pinned,
+            decode_images=decode_images,
+        )
     # Wrapped after the naming, which reads the bare callable's source and closure. A coroutine function stays bare:
     # datasets' map and filter pick their async path off the callable they are handed.
     if _maps_in_workers(num_proc) and not inspect.iscoroutinefunction(fn):
