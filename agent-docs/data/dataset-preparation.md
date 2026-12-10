@@ -274,7 +274,9 @@ serialized.
 Each tokenize, filter, label and pack step writes a full copy of the corpus. The tool writes them to a
 scratch directory under `HF_DATASETS_CACHE`, removed when the bake ends, so peak disk there is those
 copies, plus the baked dataset for an S3 or Hub output. The directory is named after `--output`, so a rerun to the same
-output first removes the copies a killed bake left there. Completion-only labels are stored at the integer
+output first removes the copies a killed bake left there. A map there takes a name unique to it rather than one
+derived from its function, tokenizer and input, since nothing reads it back, so the bake does not hash the
+tokenizer. Completion-only labels are stored at the integer
 width of `input_ids` (`int32`).
 
 A forked map worker inherits the callable, tokenizer included, from the process that builds the pool
