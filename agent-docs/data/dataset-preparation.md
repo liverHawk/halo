@@ -12,7 +12,8 @@ argument, with `--key=value` overrides after it.
 
 The pipeline loads the input from S3, the HuggingFace Hub or a local path and tokenizes it with the tokenizer or VLM
 processor. It then optionally packs the rows (text SFT only) and shards them Megatron-LM style, and saves the result
-to S3, the Hub or a local path.
+to S3, the Hub or a local path. The tokenizer and the input load side by side, and `datasets`' load-count ping,
+a HEAD whose reply nothing reads, runs on its own thread, joined before the first map forks its workers.
 
 > [!WARNING]
 > **`--max_length` must equal the training config's `max_length` exactly**

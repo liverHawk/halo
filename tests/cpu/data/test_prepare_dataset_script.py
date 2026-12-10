@@ -9,7 +9,10 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 
+import datasets.load as datasets_load
 import pytest
 from datasets import Dataset, DatasetDict
 
@@ -211,6 +214,57 @@ def test_a_multi_process_launch_is_refused_before_the_input_is_fetched():
     assert "EXIT:1" in output, output
     assert "single-process tool" in output, output
     assert "REACHED_LOAD" not in output, f"the refusal came after the input dataset was fetched:\n{output}"
+
+
+def test_the_load_count_ping_leaves_the_load_unblocked_and_is_joined_on_exit(monkeypatch):
+    """A load waiting on the ping's round trip costs its network latency; a ping alive when a map forks its workers
+    can leave a child holding its locks."""
+    release, finished = threading.Event(), []
+
+    def ping(name):
+        release.wait(timeout=30)
+        time.sleep(0.2)
+        finished.append((name, threading.current_thread().name))
+
+    monkeypatch.setattr(datasets_load, "increase_load_count", ping)
+    with prepare_dataset_tool.patch_datasets_load_count():
+        datasets_load.increase_load_count("parquet")
+        assert not finished, "the load waited for the ping"
+        release.set()
+    assert finished == [("parquet", "datasets-load-count")], "exit returned before the ping finished"
+    assert datasets_load.increase_load_count is ping
+
+
+def test_the_tokenizer_and_input_load_side_by_side_and_no_ping_outlives_them():
+    """Each load waits at a barrier the other must reach, so loads run one after the other break it."""
+    prelude = (
+        "import threading, time\n"
+        "import datasets.load\n"
+        "_both = threading.Barrier(2, timeout=10)\n"
+        "_pinged = []\n"
+        "def _ping(name):\n"
+        "    time.sleep(0.3)\n"
+        "    _pinged.append(name)\n"
+        "datasets.load.increase_load_count = _ping\n"
+        "_input = prepare_dataset_tool.load_input_dataset\n"
+        "def _side_input(args):\n"
+        "    _both.wait()\n"
+        "    datasets.load.increase_load_count('parquet')\n"
+        "    return _input(args)\n"
+        "def _side_tokenizer(config):\n"
+        "    _both.wait()\n"
+        "    return object()\n"
+        "def _bake(**kwargs):\n"
+        "    print('PINGS_AT_BAKE', _pinged)\n"
+        "    raise _ReachedPreprocess()\n"
+        "prepare_dataset_tool.load_input_dataset = _side_input\n"
+        "prepare_dataset_tool.load_tokenizer = _side_tokenizer\n"
+        "prepare_dataset_tool.preprocess_dataset = _bake\n"
+    )
+    output = _run(_DOC_TEXT_ARGV, prelude=prelude)
+
+    assert "REACHED_PREPROCESS" in output, f"the loads did not overlap:\n{output}"
+    assert "PINGS_AT_BAKE ['parquet']" in output, f"the bake started before the ping finished:\n{output}"
 
 
 def test_sigterm_runs_the_cleanup_that_removes_the_scratch(tmp_path):

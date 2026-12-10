@@ -7,8 +7,12 @@ import logging
 import os
 import shutil
 import sys
+import threading
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
+import datasets.load as datasets_load
 from accelerate import PartialState
 from datasets import Dataset, DatasetDict
 from filelock import FileLock, Timeout
@@ -283,6 +287,27 @@ def bake(
     logger.info("=" * 60)
 
 
+@contextlib.contextmanager
+def patch_datasets_load_count() -> Iterator[None]:
+    """Sends ``datasets``' load-count ping, a HEAD whose reply nothing reads, from its own thread so no load waits on
+    it. Exit joins every ping, so none is alive when a map forks its workers, and restores the original."""
+    count = datasets_load.increase_load_count
+    pings: list[threading.Thread] = []
+
+    def count_in_background(name: str) -> None:
+        ping = threading.Thread(target=count, args=(name,), name="datasets-load-count", daemon=True)
+        ping.start()
+        pings.append(ping)
+
+    datasets_load.increase_load_count = count_in_background
+    try:
+        yield
+    finally:
+        datasets_load.increase_load_count = count
+        for ping in pings:
+            ping.join()
+
+
 def run_dataset_preparation(args: PrepareDatasetArguments, config: PreprocessingConfig) -> None:
     """Refused under a multi-process launch and while another run bakes the same output; a dry run stops after the
     summary. The destination is checked before the input loads; a local output is baked beside it and swapped in."""
@@ -344,8 +369,12 @@ def run_dataset_preparation(args: PrepareDatasetArguments, config: Preprocessing
             staged = stage_local_output(destination, args.overwrite)
         else:
             staged = stage_remote_output(output_type, output_key, scratch, args)
-        tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
-        dataset = load_input_dataset(args)
+        # The two loads share nothing, and the input's Arrow conversion and network waits release the GIL the
+        # tokenizer's JSON parse holds.
+        with patch_datasets_load_count(), ThreadPoolExecutor(max_workers=1) as pool:
+            input_load = pool.submit(load_input_dataset, args)
+            tokenizer_or_processor = load_vlm_processor(config) if config.is_vlm else load_tokenizer(config)
+            dataset = input_load.result()
         require_declared_columns(dataset, config, args.input)
         try:
             bake(dataset, tokenizer_or_processor, config, staged, scratch)
