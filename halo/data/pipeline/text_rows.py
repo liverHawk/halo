@@ -35,8 +35,9 @@ _TEXT_RENDER_KNOBS = (
 # costs a second encode of the whole document, and a larger value cuts less.
 _CUT_CHARS_PER_ID = 6
 
-# The types datasets infers for these two columns, pinned because a batch that drops every document infers none.
-TEXT_ROW_FEATURES = Features({"input_ids": List(Value("int32")), "attention_mask": List(Value("int8"))})
+# The types datasets infers for these columns, pinned because a batch that drops every document infers none.
+TEXT_ID_FEATURES = Features({"input_ids": List(Value("int32"))})
+TEXT_ROW_FEATURES = Features({**TEXT_ID_FEATURES, "attention_mask": List(Value("int8"))})
 
 
 def text_render_kwargs(args) -> dict[str, Any]:
@@ -188,11 +189,13 @@ def build_text_batch_processor(
     append_eos: bool = True,
     truncate: bool = True,
     overflow_discarded: bool = False,
+    attention_mask: bool = True,
 ) -> Callable[[dict[str, list]], dict[str, list]]:
-    """Batched map for raw-text (pretraining) documents, typed by :data:`TEXT_ROW_FEATURES`: a trailing EOS per
-    document so packing keeps boundaries. A document with no text or no token is left out, so no filter follows the
-    map. ``truncate=False`` when packing leaves the overflow to the strategy; ``overflow_discarded`` when nothing past
-    ``max_length`` ids reaches the artifact, so the tail of a long document need not be encoded."""
+    """Batched map for raw-text (pretraining) documents, typed by :data:`TEXT_ROW_FEATURES`, or by
+    :data:`TEXT_ID_FEATURES` without ``attention_mask``: a trailing EOS per document so packing keeps boundaries. A
+    document with no text or no token is left out, so no filter follows the map. ``truncate=False`` when packing leaves
+    the overflow to the strategy; ``overflow_discarded`` when nothing past ``max_length`` ids reaches the artifact, so
+    the tail of a long document need not be encoded."""
     eos_id = tokenizer.eos_token_id
     add_eos = append_eos and eos_id is not None
     # Reserve the last slot for EOS before appending, so an at/over-max_length doc keeps its EOS.
@@ -215,6 +218,8 @@ def build_text_batch_processor(
                 ids = ids + [eos_id]
             if ids:
                 input_ids.append(ids)
+        if not attention_mask:
+            return {"input_ids": input_ids}
         return {"input_ids": input_ids, "attention_mask": [[1] * len(ids) for ids in input_ids]}
 
     return process_batch

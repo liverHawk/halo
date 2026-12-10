@@ -6,7 +6,7 @@ from datasets import Dataset
 from tokenizers import Tokenizer, models, normalizers, pre_tokenizers
 from transformers import PreTrainedTokenizerFast
 
-from halo.data.pipeline.text_rows import TEXT_ROW_FEATURES, build_text_batch_processor
+from halo.data.pipeline.text_rows import TEXT_ID_FEATURES, TEXT_ROW_FEATURES, build_text_batch_processor
 from halo.data.preprocessed.metadata import PreprocessingConfig
 from halo.data.preprocessed.tokenization import tokenize_dataset
 from halo.model_loading.tokenizer_backend import encode_text_batch, find_cut_blockers
@@ -52,6 +52,11 @@ def test_batch_processor_leaves_rejected_documents_out(truncate):
     assert result["attention_mask"] == [[1] * len(long_ids), [1, 1]]
 
 
+def test_batch_processor_without_attention_mask_emits_input_ids_alone():
+    process = build_text_batch_processor(_tokenizer(), max_length=3, truncate=False, attention_mask=False)
+    assert process({"text": ["", "a b c d e", "b"]}) == {"input_ids": [[2, 3, 4, 5, 6, 1], [3, 1]]}
+
+
 def test_batch_processor_drops_a_document_with_no_token():
     process = build_text_batch_processor(_tokenizer(), max_length=3, append_eos=False)
     assert process({"text": ["   ", "a"]})["input_ids"] == [[2]]
@@ -62,11 +67,14 @@ def test_batch_processor_missing_field_keeps_no_row():
     assert process({"other": ["a", "b"]}) == {"input_ids": [], "attention_mask": []}
 
 
+@pytest.mark.parametrize(("pack_sequences", "features"), [(False, TEXT_ROW_FEATURES), (True, TEXT_ID_FEATURES)])
 @pytest.mark.parametrize("num_proc", [1, 2])
-def test_baked_text_split_types_and_rows_when_whole_batches_are_dropped(num_proc):
-    config = PreprocessingConfig(model_name_or_path="fake/model", mode="text", max_length=16, num_proc=num_proc)
+def test_baked_text_split_types_and_rows_when_whole_batches_are_dropped(num_proc, pack_sequences, features):
+    config = PreprocessingConfig(
+        model_name_or_path="fake/model", mode="text", max_length=16, num_proc=num_proc, pack_sequences=pack_sequences
+    )
     tokenized = tokenize_dataset(Dataset.from_dict({"text": [""] * 2000 + ["a b"] * 5}), _tokenizer(), config)
-    assert tokenized.features == TEXT_ROW_FEATURES
+    assert tokenized.features == features
     assert tokenized["input_ids"][:] == [[2, 3, 1]] * 5
 
 

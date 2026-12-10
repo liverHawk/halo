@@ -24,6 +24,7 @@ from halo.data.conversation import TEMPLATE_COLUMN_KNOBS, reject_unsupported_med
 from halo.data.pipeline.coordinated_map import coordinated_filter, coordinated_map, resolve_map_num_proc
 from halo.data.pipeline.rejected_rows import report_rejected_rows, valid_token_rows
 from halo.data.pipeline.text_rows import (
+    TEXT_ID_FEATURES,
     TEXT_ROW_FEATURES,
     build_chat_row_processor,
     build_text_batch_processor,
@@ -185,6 +186,8 @@ def _row_processor(
             truncate=not config.pack_sequences,
             # ``bfd`` cuts a packed document at max_length; ``bfd_split`` and ``wrapped`` keep its tail.
             overflow_discarded=not config.pack_sequences or config.packing_strategy == "bfd",
+            # The pack drops the mask, so a packed bake never builds it.
+            attention_mask=not config.pack_sequences,
         )
     return build_chat_row_processor(
         tokenizer=tokenizer,
@@ -244,7 +247,8 @@ def tokenize_dataset(
     *,
     eos_token_ids: frozenset[int] | None = None,
 ) -> Dataset:
-    """Input_ids and attention_mask, plus labels under ``train_on_completions_only``; resolves unset terminators.
+    """Input_ids and attention_mask (input_ids alone for packed raw text), plus labels under
+    ``train_on_completions_only``; resolves unset terminators.
     Refuses ``reasoning_effort_field`` under a template that renders no level, as run setup does, since a run training
     the baked rows renders none of them."""
     reject_unrendered_reasoning_effort(tokenizer, config.reasoning_effort_field)
@@ -253,6 +257,7 @@ def tokenize_dataset(
         eos_token_ids = resolve_label_eos_token_ids(config, tokenizer)
 
     logger.info(f"Tokenizing {split_name} split ({len(dataset)} examples)...")
+    text_features = TEXT_ID_FEATURES if config.pack_sequences else TEXT_ROW_FEATURES
     tokenized = coordinated_map(
         dataset,
         _row_processor(config, tokenizer, eos_token_ids),
@@ -261,7 +266,7 @@ def tokenize_dataset(
         # Every source column goes, as at runtime: a source `labels` column would otherwise be baked as targets.
         remove_columns=list(dataset.column_names),
         batched=config.mode == "text",
-        features=TEXT_ROW_FEATURES if config.mode == "text" else None,
+        features=text_features if config.mode == "text" else None,
     )
     report = {
         "stage": "tokenization",
