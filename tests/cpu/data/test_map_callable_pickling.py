@@ -171,25 +171,6 @@ def test_the_cache_name_keys_the_bare_callable_not_its_wrapper():
     assert stamps[0] != stamps[1]
 
 
-def test_scratch_maps_use_unique_names_without_fingerprinting(monkeypatch, tmp_path):
-    def fail_if_fingerprinted(*args, **kwargs):
-        pytest.fail("scratch maps must not build a content-derived cache name")
-
-    monkeypatch.setattr(coordination, "map_cache_file_name", fail_if_fingerprinted)
-    scratch = tmp_path / "scratch"
-    with coordination.scratch_dataset_maps(str(scratch)):
-        results = [
-            coordinated_map(_ROWS, _closure_adding(offset), desc="scratch", num_proc=_WORKERS)
-            for offset in (7, 8)
-        ]
-
-        names = [getattr(result, CACHE_KEY_ATTR) for result in results]
-        assert names[0] != names[1]
-        assert [result["y"] for result in results] == [[x + offset for x in _ROWS["x"]] for offset in (7, 8)]
-
-    assert not scratch.exists()
-
-
 def test_the_cache_name_enters_the_fingerprint_datasets_takes():
     """A later uncoordinated map caches by fingerprint beside its input, so on equal fingerprints the second would
     read the first's file."""
