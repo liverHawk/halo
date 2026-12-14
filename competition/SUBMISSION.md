@@ -5,6 +5,8 @@
 - Team lead @liverHawk
 - Public fork branch `ft-gemma-japanese-length-submission`
 
+[Writeup](https://halo-ft-gemma.lovable.app) · [X announcement](https://x.com/ka7mi_server/status/2132375238474342829)
+
 ## Method
 
 Gemma generated Japanese editing answers, and a character counter guided revisions. We kept final answers that met their length target and passed independent checks of faithfulness, coverage and fluency. We trained a LoRA adapter on 37 answers in Halo. A second run applied DPO to 20 preference pairs sampled from the self-distilled model.
