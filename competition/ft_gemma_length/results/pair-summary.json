@@ -1,0 +1,27 @@
+{
+  "generation_attempts": 242,
+  "eligible_unique_candidates": 217,
+  "judged_candidates": 217,
+  "pairs": 20,
+  "unique_prompts_in_pairs": 20,
+  "pair_reason": {
+    "length": 11,
+    "quality": 9
+  },
+  "pair_constraints": {
+    "exact": 6,
+    "range": 7,
+    "maximum": 7
+  },
+  "length_negative_distances": {
+    "1": 9,
+    "2": 2
+  },
+  "judge_model_requested": "openai/gpt-4.1-mini",
+  "judge_fields": [
+    "faithfulness",
+    "coverage",
+    "fluency"
+  ],
+  "training_task_count": 54
+}

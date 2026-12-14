@@ -1,0 +1,5 @@
+{
+  "checkpoint": "/mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37",
+  "original_sha256": "e00f208e72c7aab65a740fcf0f50c77df4e55786cc11e72854748cb323ef5566",
+  "rerun_sha256": "823307131c1d600f5b5eaa8a028109ce65e208484fd0255b972afa9de6dfe4ff"
+}

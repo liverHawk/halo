@@ -1,0 +1,101 @@
+{
+  "seed": 2026121401,
+  "sources": 24,
+  "tasks": 72,
+  "train_examples_verified": 37,
+  "development_tasks_verified": 27,
+  "task_family_counts": {
+    "summary": 24,
+    "headline": 24,
+    "rewrite": 24
+  },
+  "constraint_counts": {
+    "range": 24,
+    "maximum": 24,
+    "exact": 24
+  },
+  "source_lengths": [
+    304,
+    348
+  ],
+  "source_sha256_by_id": {
+    "f89027c4235c450d": "f89027c4235c450dbe448d4587f1192416e16279909ef5138e8c0b32e0bf2e14",
+    "a34ff40ee594eef3": "a34ff40ee594eef3c69d60f583b473df13fc828de36b5b7ee1f634bab859e42a",
+    "ebf7d9ff09b522c1": "ebf7d9ff09b522c1945ca1dedc2a1ca78fd426851b6edb351b80177b643b1eca",
+    "4cc7bf588ba4fe45": "4cc7bf588ba4fe4553c211a6d2a58c325e5f61a5b6539014070630c1dd5b471d",
+    "143459ad5136a93f": "143459ad5136a93fbf570c2a4b9104fe470edc4296714383a27e5c8d7fd37408",
+    "c9e146a670e2050f": "c9e146a670e2050fd41d2f5730af135a8dd5bebe76e12a9f92f1acecce05e776",
+    "6b83b2dfe570d844": "6b83b2dfe570d84418e94c117cfda9df6f9f954bb8937545d405278079b75b7b",
+    "4a0dc9711e6dd303": "4a0dc9711e6dd30382945ce2882176135347ac77939dec07315a316a11ffbc70",
+    "967d3bf1abea9842": "967d3bf1abea9842bea53ed76c5a6dd25d4e9eeca1a06033576e867c9b06c94b",
+    "f64357b7f1d54722": "f64357b7f1d54722625643be98d2b01027a607348343fb8bf22ca2ed45bdbb42",
+    "7643b01087a0c1fc": "7643b01087a0c1fce7bedff3270839d9c33fa314b2c9410fcbfc151b7a2f86ce",
+    "f238222d11a6e5a5": "f238222d11a6e5a51adbb3bdfc2446c2759056b71c33bfc9384217eaa5515eea",
+    "863da6dae934ba5e": "863da6dae934ba5e1d25d965fbf3a7c88840bb9ba9be593cd87fe914fb2fbff5",
+    "bb9d32fd4bef854d": "bb9d32fd4bef854d6a0696a02b12ff297718d1dd5ddfb913205879b27677987a",
+    "74993b9432ebf4be": "74993b9432ebf4be7a6a8d679fba430b52c04f186fde5a93d5df197af288e964",
+    "581f1f6cc69b629e": "581f1f6cc69b629e789f2ab3a0a7f8a960ab67d5968b9d0311325dc08ef82744",
+    "c52afaa8a4dbf7a1": "c52afaa8a4dbf7a154f99002ac61cdb818a9f7283324fb732adeecece0bbd35b",
+    "706c4ea110286dfc": "706c4ea110286dfc535e49f174b16c6bd5f3cf9d12fee1f6f31fb64b5f35aef8",
+    "50164ad1b5e08baa": "50164ad1b5e08baa9c822cad95b8f11d3ef880c2c3fb72aa3dbbd36bd29730ea",
+    "daaab071391658d5": "daaab071391658d57efa4d58ae27609f632f32ab40efea9c0690705400a1d17f",
+    "5aa30367e5228c62": "5aa30367e5228c6252ac1db434f87986c501eff57cdd1dd01eabf6acf98acccb",
+    "7077852bfb59651a": "7077852bfb59651ad511fcaa4dc93179ab26a9c1c5d816640984d53421edad22",
+    "09788611020e5dce": "09788611020e5dce586e00bb602397751169f14f847d28b253b70e766db983a4",
+    "baf441f65d7dda27": "baf441f65d7dda276ff042634fca17b331b8784e8f001a9a4bcdf574ec5b8c0b"
+  },
+  "source_provenance": {
+    "topics": "Original fictional scenario specifications authored by a Codex agent.",
+    "text": "Original fictional Japanese passages authored directly by Codex from the saved specifications.",
+    "author": "Codex (GPT-6)",
+    "api_attempt": "The repository generate.py sources stage returned HTTP 429. Its output did not contribute to the corpus.",
+    "task_generation": "The fixed seed controls length targets and task assignments in the repository build_dataset.py.",
+    "source_review": "The author did not inspect model predictions or select examples using model results."
+  },
+  "overlap_audit": {
+    "train": {
+      "reference_sources": 18,
+      "comparisons": 432,
+      "exact_matches": [],
+      "max_sequence_matcher_ratio": 0.20364741641337386,
+      "max_sequence_matcher_source_ids": [
+        "4cc7bf588ba4fe45",
+        "d6d01ec841144dff"
+      ],
+      "max_character_5gram_jaccard": 0.01288244766505636,
+      "max_character_5gram_source_ids": [
+        "a34ff40ee594eef3",
+        "14e15e5bccf5a645"
+      ]
+    },
+    "dev": {
+      "reference_sources": 9,
+      "comparisons": 216,
+      "exact_matches": [],
+      "max_sequence_matcher_ratio": 0.20496894409937888,
+      "max_sequence_matcher_source_ids": [
+        "6b83b2dfe570d844",
+        "b9d5e5550e871e4f"
+      ],
+      "max_character_5gram_jaccard": 0.009724473257698542,
+      "max_character_5gram_source_ids": [
+        "6b83b2dfe570d844",
+        "b9d5e5550e871e4f"
+      ]
+    }
+  },
+  "sha256": {
+    "eval.jsonl": "88207809fea0de5b3193fa9c0ddb754b88968eb8262773ee3091ba2a9b6502d9",
+    "eval_sources.jsonl": "d6826d4e7a210ffe973a5614ba656732857643cb7b9b36a7464e69b2bf74d18a",
+    "source_texts.txt": "c474b665e6b409a57eda0617a4f509b3ae9a8ad6dc73ebf3be0ede3b4dfead48",
+    "source_specs.jsonl": "95cde034724deeab81e257794badc354ebbb729888a0f82c76d93ed89ae3bf9b",
+    "freeze_eval.py": "6d89c5a0ee03045cc3321bcc290fee48758c3aa06c60dbb01690db4f76f5342d",
+    "repository/build_dataset.py": "87f137749c5a80e4759bd716b7d2cb0ba37fa4dedde648b291e0d5aa25fc844e",
+    "repository/generate.py": "84a257e982209ffbe3862c51ab88ee394d39ab4bf2c58022405ed9b026dc2d9e",
+    "repository/sft_train.jsonl": "e2597ef15ef45d9b7139d05de426fb223baa32d953ee95a3d58a58fe4c3404e1",
+    "repository/train_sources.jsonl": "11ddd9ceb08969bb506a6fee7bd20b97baae200ca03a749c54476026da03f605",
+    "repository/train_tasks.jsonl": "b74ebeff9d896ef82efa57e37b42d65e0e3f6a4b89a86f561e2505e424017d9b",
+    "repository/development_sources.jsonl": "c20db2822da55719032cd7f3e241ce32be4e7d5b35e0847f4de1ae20f5b581ab",
+    "repository/development_tasks.jsonl": "8194550168351b152bb5c5f3ebb26e289ff199b97e82e940ba3ba1a511d6e86a"
+  }
+}

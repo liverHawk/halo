@@ -1,0 +1,117 @@
+{
+  "tasks": 72,
+  "sources": 24,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "eval_sha256": "88207809fea0de5b3193fa9c0ddb754b88968eb8262773ee3091ba2a9b6502d9",
+  "both_pass_per_seed": {
+    "42": {
+      "base": 21,
+      "sft": 37,
+      "dpo": 30
+    },
+    "43": {
+      "base": 16,
+      "sft": 34,
+      "dpo": 33
+    },
+    "44": {
+      "base": 17,
+      "sft": 37,
+      "dpo": 31
+    }
+  },
+  "results": {
+    "base": {
+      "overall": {
+        "n": 216,
+        "length_pass": 75,
+        "quality_pass": 182,
+        "both_pass": 54
+      },
+      "exact": {
+        "n": 72,
+        "length_pass": 9,
+        "quality_pass": 64,
+        "both_pass": 7
+      },
+      "range": {
+        "n": 72,
+        "length_pass": 27,
+        "quality_pass": 64,
+        "both_pass": 24
+      },
+      "maximum": {
+        "n": 72,
+        "length_pass": 39,
+        "quality_pass": 54,
+        "both_pass": 23
+      }
+    },
+    "sft": {
+      "overall": {
+        "n": 216,
+        "length_pass": 123,
+        "quality_pass": 180,
+        "both_pass": 108
+      },
+      "exact": {
+        "n": 72,
+        "length_pass": 6,
+        "quality_pass": 57,
+        "both_pass": 6
+      },
+      "range": {
+        "n": 72,
+        "length_pass": 54,
+        "quality_pass": 64,
+        "both_pass": 48
+      },
+      "maximum": {
+        "n": 72,
+        "length_pass": 63,
+        "quality_pass": 59,
+        "both_pass": 54
+      }
+    },
+    "dpo": {
+      "overall": {
+        "n": 216,
+        "length_pass": 126,
+        "quality_pass": 169,
+        "both_pass": 94
+      },
+      "exact": {
+        "n": 72,
+        "length_pass": 9,
+        "quality_pass": 59,
+        "both_pass": 9
+      },
+      "range": {
+        "n": 72,
+        "length_pass": 51,
+        "quality_pass": 57,
+        "both_pass": 37
+      },
+      "maximum": {
+        "n": 72,
+        "length_pass": 66,
+        "quality_pass": 53,
+        "both_pass": 48
+      }
+    }
+  },
+  "paired_source_bootstrap_delta_vs_base_95pct": {
+    "sft": [
+      0.14351851851851852,
+      0.35185185185185186
+    ],
+    "dpo": [
+      0.08333333333333333,
+      0.28703703703703703
+    ]
+  }
+}

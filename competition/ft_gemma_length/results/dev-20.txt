@@ -1,0 +1,89 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-dAK0dha5rJeU9nfIathOt7
+✓ Created objects.
+├── ✓ Uploaded /tmp/halo-ft-final/modal_final.py
+├── ✓ Uploaded
+│   /tmp/halo-ft-final/submission/competition/ft_gemma_length/evaluate.py
+├── ✓ Created Function prepare.
+├── ✓ Created Function train.
+├── ✓ Created Function reproduce_sft.
+├── ✓ Created Function infer.
+└── ✓ Created Function compare.
+
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:03,  3.57it/s]
+Fetching 12 files:  33%|███▎      | 4/12 [00:00<00:00,  8.20it/s]
+Fetching 12 files:  58%|█████▊    | 7/12 [00:00<00:00, 13.41it/s]
+Fetching 12 files:  83%|████████▎ | 10/12 [00:00<00:00, 17.48it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 13.26it/s]
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/1013 [00:00<02:05,  8.09it/s]
+Loading weights:   0%|          | 3/1013 [00:01<10:10,  1.65it/s]
+Loading weights:   2%|▏         | 23/1013 [00:02<01:08, 14.37it/s]
+Loading weights:   3%|▎         | 26/1013 [00:02<01:34, 10.45it/s]
+Loading weights:   3%|▎         | 35/1013 [00:02<00:59, 16.39it/s]
+Loading weights:   4%|▍         | 43/1013 [00:02<00:43, 22.05it/s]
+Loading weights:   5%|▍         | 48/1013 [00:04<01:24, 11.47it/s]
+Loading weights:   6%|▋         | 65/1013 [00:04<00:43, 21.75it/s]
+Loading weights:   7%|▋         | 71/1013 [00:05<01:16, 12.26it/s]
+Loading weights:   9%|▉         | 91/1013 [00:05<00:43, 21.30it/s]
+Loading weights:  10%|▉         | 97/1013 [00:06<00:46, 19.84it/s]
+Loading weights:  11%|█         | 112/1013 [00:06<00:33, 27.27it/s]
+Loading weights:  12%|█▏        | 117/1013 [00:06<00:39, 22.95it/s]
+Loading weights:  13%|█▎        | 134/1013 [00:07<00:36, 23.82it/s]
+Loading weights:  15%|█▌        | 156/1013 [00:07<00:25, 34.16it/s]
+Loading weights:  16%|█▌        | 161/1013 [00:08<00:31, 26.84it/s]
+Loading weights:  18%|█▊        | 178/1013 [00:08<00:23, 35.23it/s]
+Loading weights:  18%|█▊        | 183/1013 [00:08<00:30, 26.96it/s]
+Loading weights:  20%|█▉        | 200/1013 [00:09<00:23, 35.30it/s]
+Loading weights:  20%|██        | 205/1013 [00:09<00:29, 27.45it/s]
+Loading weights:  22%|██▏       | 219/1013 [00:09<00:23, 33.83it/s]
+Loading weights:  22%|██▏       | 224/1013 [00:10<00:31, 25.36it/s]
+Loading weights:  24%|██▍       | 244/1013 [00:10<00:20, 37.25it/s]
+Loading weights:  25%|██▍       | 249/1013 [00:10<00:26, 28.55it/s]
+Loading weights:  26%|██▌       | 265/1013 [00:11<00:20, 36.16it/s]
+Loading weights:  27%|██▋       | 270/1013 [00:11<00:28, 25.73it/s]
+Loading weights:  27%|██▋       | 278/1013 [00:12<00:27, 27.01it/s]
+Loading weights:  28%|██▊       | 288/1013 [00:12<00:27, 26.50it/s]
+Loading weights:  30%|███       | 306/1013 [00:12<00:19, 36.48it/s]
+Loading weights:  31%|███       | 311/1013 [00:13<00:24, 28.92it/s]
+Loading weights:  33%|███▎      | 330/1013 [00:13<00:17, 39.92it/s]
+Loading weights:  33%|███▎      | 335/1013 [00:13<00:22, 30.17it/s]
+Loading weights:  34%|███▍      | 344/1013 [00:13<00:21, 30.81it/s]
+Loading weights:  35%|███▍      | 354/1013 [00:14<00:22, 28.71it/s]
+Loading weights:  37%|███▋      | 374/1013 [00:15<00:21, 29.82it/s]
+Loading weights:  39%|███▉      | 396/1013 [00:15<00:19, 31.70it/s]
+Loading weights:  41%|████▏     | 418/1013 [00:15<00:14, 42.04it/s]
+Loading weights:  42%|████▏     | 424/1013 [00:16<00:17, 33.95it/s]
+Loading weights:  43%|████▎     | 436/1013 [00:16<00:15, 37.28it/s]
+Loading weights:  44%|████▎     | 441/1013 [00:16<00:19, 29.08it/s]
+Loading weights:  46%|████▌     | 461/1013 [00:17<00:13, 40.35it/s]
+Loading weights:  46%|████▌     | 466/1013 [00:17<00:17, 30.51it/s]
+Loading weights:  47%|████▋     | 479/1013 [00:17<00:15, 35.10it/s]
+Loading weights:  48%|████▊     | 485/1013 [00:18<00:18, 28.88it/s]
+Loading weights:  50%|████▉     | 506/1013 [00:18<00:12, 42.24it/s]
+Loading weights:  50%|█████     | 511/1013 [00:18<00:15, 31.49it/s]
+Loading weights:  52%|█████▏    | 527/1013 [00:19<00:12, 39.65it/s]
+Loading weights:  53%|█████▎    | 532/1013 [00:19<00:15, 30.70it/s]
+Loading weights:  54%|█████▍    | 549/1013 [00:19<00:11, 40.08it/s]
+Loading weights:  55%|█████▍    | 554/1013 [00:20<00:14, 30.67it/s]
+Loading weights:  56%|█████▋    | 571/1013 [00:20<00:10, 40.89it/s]
+Loading weights:  57%|█████▋    | 576/1013 [00:20<00:14, 30.65it/s]
+Loading weights:  58%|█████▊    | 591/1013 [00:20<00:10, 39.44it/s]
+Loading weights:  59%|█████▉    | 596/1013 [00:21<00:13, 30.10it/s]
+Loading weights:  60%|█████▉    | 605/1013 [00:21<00:12, 31.79it/s]
+Loading weights:  61%|██████    | 616/1013 [00:21<00:12, 31.06it/s]
+Loading weights:  63%|██████▎   | 636/1013 [00:22<00:08, 44.41it/s]
+Loading weights:  63%|██████▎   | 642/1013 [00:22<00:10, 34.29it/s]
+Loading weights:  69%|██████▊   | 694/1013 [00:22<00:03, 91.77it/s]
+Loading weights:  76%|███████▌  | 766/1013 [00:22<00:01, 181.94it/s]
+Loading weights:  83%|████████▎ | 843/1013 [00:22<00:00, 281.79it/s]
+Loading weights:  92%|█████████▏| 929/1013 [00:22<00:00, 395.04it/s]
+Loading weights: 100%|█████████▉| 1011/1013 [00:23<00:00, 484.07it/s]Loading weights: 100%|██████████| 1013/1013 [00:23<00:00, 43.91it/s]
+warm-dpo-20: 12/27
+warm-dpo-20: 24/27
+warm-dpo-20: 27/27
+[modal-client] 2026-12-14T15:51:06+0900 Timed out waiting for final app logs.
+✓ App completed. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-dAK0dha5rJeU9nfIathOt7

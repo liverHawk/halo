@@ -1,0 +1,31 @@
+model_name_or_path: google/gemma-4-26B-A4B-it
+dataset: competition/ft_gemma_length/data/dpo_train.jsonl
+attn_implementation: sdpa
+moe_balancing: none
+beta: 0.1
+loss_type: sigmoid
+max_length: 4096
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+num_train_epochs: 1
+learning_rate: 1.0e-5
+lr_scheduler_type: cosine
+warmup_steps: 1
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 1
+save_only_model: true
+output_dir: /tmp/halo-gemma-length-dpo
+logging_steps: 1
+report_to: none
+dataloader_num_workers: 0
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+seed: 42

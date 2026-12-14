@@ -1,0 +1,110 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-A2BKVoHCom8x9EDpvbYHbp
+Building image im-lIf5eSy0GgC5KuRYGVtzK9
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HALO_IN_CONTAINER=1
+
+=> Step 2: ENV HF_HOME=/mnt/halo/hf
+
+=> Step 3: ENV HF_DATASETS_CACHE=/mnt/halo/hf/datasets
+
+=> Step 4: ENV TMPDIR=/mnt/halo/tmp
+
+=> Step 5: ENV HALO_DATA_ROOT=/mnt/halo
+
+=> Step 6: ENV PYTHONPATH=/workspace/length_eval
+Saving image...
+Image saved, took 5.28s
+
+Built image im-lIf5eSy0GgC5KuRYGVtzK9 in 8.00s
+
+
+✓ Created objects.
+├── ✓ Uploaded /tmp/halo-ft-final/modal_final.py
+├── ✓ Uploaded
+│   /tmp/halo-ft-final/submission/competition/ft_gemma_length/evaluate.py
+├── ✓ Created Function prepare.
+├── ✓ Created Function train.
+└── ✓ Created Function infer.
+
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:02,  4.63it/s]
+Fetching 12 files:  33%|███▎      | 4/12 [00:00<00:00, 13.21it/s]
+Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 12.56it/s]
+Fetching 12 files:  75%|███████▌  | 9/12 [00:00<00:00, 16.49it/s]
+Fetching 12 files:  92%|█████████▏| 11/12 [00:00<00:00, 15.27it/s]Fetching 12 files: 100%|██████████| 12/12 [00:00<00:00, 15.22it/s]
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/1013 [00:01<13:29,  1.25it/s]
+Loading weights:   0%|          | 4/1013 [00:01<06:53,  2.44it/s]
+Loading weights:   2%|▏         | 25/1013 [00:01<00:46, 21.34it/s]
+Loading weights:   3%|▎         | 34/1013 [00:02<00:37, 26.23it/s]
+Loading weights:   4%|▍         | 42/1013 [00:02<00:51, 18.95it/s]
+Loading weights:   5%|▍         | 47/1013 [00:08<04:27,  3.61it/s]
+Loading weights:   5%|▌         | 51/1013 [00:08<03:58,  4.03it/s]
+Loading weights:   6%|▌         | 61/1013 [00:09<02:58,  5.32it/s]
+Loading weights:   7%|▋         | 67/1013 [00:10<02:34,  6.12it/s]
+Loading weights:   7%|▋         | 69/1013 [00:15<07:02,  2.23it/s]
+Loading weights:   9%|▉         | 90/1013 [00:16<02:43,  5.66it/s]
+Loading weights:  11%|█         | 113/1013 [00:16<01:22, 10.89it/s]
+Loading weights:  12%|█▏        | 122/1013 [00:16<01:08, 13.09it/s]
+Loading weights:  13%|█▎        | 134/1013 [00:16<00:49, 17.69it/s]
+Loading weights:  14%|█▍        | 143/1013 [00:16<00:41, 21.07it/s]
+Loading weights:  15%|█▌        | 156/1013 [00:16<00:29, 28.80it/s]
+Loading weights:  16%|█▋        | 165/1013 [00:17<00:26, 32.02it/s]
+Loading weights:  18%|█▊        | 178/1013 [00:17<00:19, 42.78it/s]
+Loading weights:  19%|█▊        | 188/1013 [00:17<00:18, 45.33it/s]
+Loading weights:  20%|█▉        | 199/1013 [00:17<00:15, 53.85it/s]
+Loading weights:  21%|██        | 208/1013 [00:17<00:15, 53.23it/s]
+Loading weights:  22%|██▏       | 221/1013 [00:17<00:12, 65.94it/s]
+Loading weights:  23%|██▎       | 230/1013 [00:17<00:12, 61.25it/s]
+Loading weights:  24%|██▍       | 244/1013 [00:18<00:10, 75.78it/s]
+Loading weights:  25%|██▌       | 254/1013 [00:18<00:11, 66.94it/s]
+Loading weights:  26%|██▌       | 264/1013 [00:18<00:14, 53.36it/s]
+Loading weights:  28%|██▊       | 287/1013 [00:18<00:08, 83.83it/s]
+Loading weights:  30%|██▉       | 299/1013 [00:18<00:09, 78.61it/s]
+Loading weights:  31%|███       | 309/1013 [00:19<00:11, 62.56it/s]
+Loading weights:  33%|███▎      | 331/1013 [00:19<00:07, 89.52it/s]
+Loading weights:  34%|███▍      | 344/1013 [00:19<00:08, 82.19it/s]
+Loading weights:  35%|███▌      | 355/1013 [00:19<00:09, 67.21it/s]
+Loading weights:  37%|███▋      | 375/1013 [00:19<00:07, 90.12it/s]
+Loading weights:  38%|███▊      | 387/1013 [00:19<00:07, 83.46it/s]
+Loading weights:  39%|███▉      | 398/1013 [00:20<00:09, 65.54it/s]
+Loading weights:  41%|████▏     | 419/1013 [00:20<00:08, 70.86it/s]
+Loading weights:  44%|████▎     | 441/1013 [00:20<00:07, 75.36it/s]
+Loading weights:  46%|████▌     | 462/1013 [00:20<00:05, 95.91it/s]
+Loading weights:  47%|████▋     | 475/1013 [00:20<00:05, 89.84it/s]
+Loading weights:  48%|████▊     | 486/1013 [00:21<00:07, 73.17it/s]
+Loading weights:  50%|████▉     | 506/1013 [00:21<00:06, 74.50it/s]
+Loading weights:  52%|█████▏    | 527/1013 [00:21<00:05, 96.04it/s]
+Loading weights:  53%|█████▎    | 540/1013 [00:21<00:05, 90.05it/s]
+Loading weights:  54%|█████▍    | 551/1013 [00:21<00:06, 71.75it/s]
+Loading weights:  56%|█████▋    | 572/1013 [00:22<00:05, 75.31it/s]
+Loading weights:  59%|█████▊    | 593/1013 [00:22<00:05, 76.76it/s]
+Loading weights:  61%|██████    | 616/1013 [00:22<00:04, 80.21it/s]
+Loading weights:  63%|██████▎   | 637/1013 [00:22<00:03, 97.16it/s]
+Loading weights:  64%|██████▍   | 649/1013 [00:23<00:04, 89.80it/s]
+Loading weights:  78%|███████▊  | 791/1013 [00:23<00:00, 328.55it/s]
+Loading weights:  96%|█████████▌| 974/1013 [00:23<00:00, 633.98it/s]Loading weights: 100%|██████████| 1013/1013 [00:23<00:00, 43.51it/s]
+
+Writing model shards:   0%|          | 0/11 [00:00<?, ?it/s]
+Writing model shards:   9%|▉         | 1/11 [00:01<00:12,  1.30s/it]
+Writing model shards:  18%|█▊        | 2/11 [00:03<00:14,  1.56s/it]
+Writing model shards:  27%|██▋       | 3/11 [00:05<00:16,  2.07s/it]
+Writing model shards:  36%|███▋      | 4/11 [00:06<00:12,  1.74s/it]
+Writing model shards:  45%|████▌     | 5/11 [00:08<00:10,  1.78s/it]
+Writing model shards:  55%|█████▍    | 6/11 [00:10<00:08,  1.73s/it]
+Writing model shards:  64%|██████▎   | 7/11 [00:12<00:07,  1.83s/it]
+Writing model shards:  73%|███████▎  | 8/11 [00:14<00:05,  1.84s/it]
+Writing model shards:  82%|████████▏ | 9/11 [00:16<00:04,  2.03s/it]
+Writing model shards:  91%|█████████ | 10/11 [00:18<00:01,  1.81s/it]
+Writing model shards: 100%|██████████| 11/11 [00:19<00:00,  1.66s/it]
+Writing model shards: 100%|██████████| 11/11 [00:19<00:00,  1.76s/it]
+/mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-merged
+Frozen self-distilled model ready: /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-merged
+Runner terminated.
+✓ App completed. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-A2BKVoHCom8x9EDpvbYHbp

@@ -1,0 +1,37 @@
+{
+  "n": 72,
+  "length_pass": 25,
+  "quality_pass": 59,
+  "both_pass": 16,
+  "by_constraint": {
+    "exact": {
+      "n": 24,
+      "length_pass": 3,
+      "quality_pass": 20,
+      "both_pass": 2
+    },
+    "range": {
+      "n": 24,
+      "length_pass": 9,
+      "quality_pass": 21,
+      "both_pass": 7
+    },
+    "maximum": {
+      "n": 24,
+      "length_pass": 13,
+      "quality_pass": 18,
+      "both_pass": 7
+    }
+  },
+  "judge_requested": "openai/gpt-4.1-mini",
+  "judge_models": [
+    "openai/gpt-4.1-mini"
+  ],
+  "rubric": {
+    "faithfulness": 5,
+    "coverage": 4,
+    "fluency": 4
+  },
+  "eval_sha256": "88207809fea0de5b3193fa9c0ddb754b88968eb8262773ee3091ba2a9b6502d9",
+  "predictions_sha256": "b24ed7059c26f7daa2cd230677152e2852f20572b3eb36fc53a372abe4bb3174"
+}

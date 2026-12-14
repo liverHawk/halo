@@ -1,0 +1,110 @@
+✓ Initialized. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-DQKvMNW138dIhfjpfJhab1
+Building image im-txEas88bCa5lGd3AbkCWMM
+
+=> Step 0: FROM base
+
+=> Step 1: ENV HF_HOME=/mnt/halo/hf
+
+=> Step 2: ENV PYTHONPATH=/opt/halo-failure-pairs
+Saving image...
+Image saved, took 5.99s
+
+Built image im-txEas88bCa5lGd3AbkCWMM in 8.66s
+
+
+✓ Created objects.
+├── ✓ Uploaded /tmp/halo-ft-final/pairs/build_dataset.py
+├── ✓ Uploaded /tmp/halo-ft-final/pairs/modal_candidates.py
+└── ✓ Created Function sample_candidates.
+name, memory.free [MiB]
+NVIDIA B200, 182637 MiB
+Filesystem      Size  Used Avail Use% Mounted on
+-               382G     0  382G   0% /__modal/volumes/vo-ScEUm4ewhutRgQfOO4ZTc3
+               total        used        free      shared  buff/cache   available
+Mem:           1.0Ti       3.5Gi       1.0Ti          0B       3.0Gi       1.0Ti
+Swap:             0B          0B          0B
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/1013 [00:06<1:54:54,  6.81s/it]
+Loading weights:   0%|          | 3/1013 [00:07<31:40,  1.88s/it]
+Loading weights:   0%|          | 4/1013 [00:07<25:05,  1.49s/it]
+Loading weights:   2%|▏         | 17/1013 [00:10<05:55,  2.80it/s]
+Loading weights:   2%|▏         | 25/1013 [00:10<03:32,  4.64it/s]
+Loading weights:   3%|▎         | 27/1013 [00:10<03:34,  4.59it/s]
+Loading weights:   5%|▍         | 47/1013 [00:15<03:42,  4.34it/s]
+Loading weights:   6%|▋         | 64/1013 [00:18<03:14,  4.88it/s]
+Loading weights:   7%|▋         | 68/1013 [00:21<04:14,  3.72it/s]
+Loading weights:   7%|▋         | 70/1013 [00:21<04:08,  3.80it/s]
+Loading weights:   8%|▊         | 86/1013 [00:21<02:07,  7.29it/s]
+Loading weights:   9%|▉         | 91/1013 [00:22<01:50,  8.35it/s]
+Loading weights:   9%|▉         | 95/1013 [00:23<02:32,  6.04it/s]
+Loading weights:  11%|█         | 113/1013 [00:23<01:17, 11.56it/s]
+Loading weights:  12%|█▏        | 118/1013 [00:24<01:16, 11.77it/s]
+Loading weights:  13%|█▎        | 134/1013 [00:24<00:53, 16.40it/s]
+Loading weights:  15%|█▌        | 156/1013 [00:25<00:31, 27.16it/s]
+Loading weights:  16%|█▌        | 162/1013 [00:25<00:33, 25.54it/s]
+Loading weights:  18%|█▊        | 178/1013 [00:25<00:24, 34.22it/s]
+Loading weights:  18%|█▊        | 184/1013 [00:25<00:26, 30.73it/s]
+Loading weights:  20%|█▉        | 200/1013 [00:26<00:20, 40.48it/s]
+Loading weights:  20%|██        | 206/1013 [00:26<00:23, 34.14it/s]
+Loading weights:  22%|██▏       | 222/1013 [00:26<00:17, 44.76it/s]
+Loading weights:  23%|██▎       | 228/1013 [00:26<00:22, 35.59it/s]
+Loading weights:  24%|██▍       | 244/1013 [00:27<00:16, 47.20it/s]
+Loading weights:  25%|██▍       | 250/1013 [00:27<00:20, 38.01it/s]
+Loading weights:  26%|██▌       | 264/1013 [00:27<00:15, 47.30it/s]
+Loading weights:  27%|██▋       | 270/1013 [00:27<00:18, 40.10it/s]
+Loading weights:  28%|██▊       | 284/1013 [00:27<00:14, 49.59it/s]
+Loading weights:  29%|██▊       | 290/1013 [00:28<00:17, 40.49it/s]
+Loading weights:  30%|███       | 304/1013 [00:28<00:14, 49.22it/s]
+Loading weights:  31%|███       | 310/1013 [00:28<00:17, 40.28it/s]
+Loading weights:  33%|███▎      | 331/1013 [00:29<00:16, 42.53it/s]
+Loading weights:  35%|███▍      | 352/1013 [00:29<00:11, 58.14it/s]
+Loading weights:  35%|███▌      | 359/1013 [00:29<00:13, 47.54it/s]
+Loading weights:  37%|███▋      | 375/1013 [00:30<00:18, 35.33it/s]
+Loading weights:  39%|███▉      | 396/1013 [00:30<00:16, 36.55it/s]
+Loading weights:  41%|████▏     | 418/1013 [00:30<00:11, 49.83it/s]
+Loading weights:  42%|████▏     | 425/1013 [00:31<00:13, 43.31it/s]
+Loading weights:  43%|████▎     | 439/1013 [00:31<00:11, 51.33it/s]
+Loading weights:  44%|████▍     | 446/1013 [00:31<00:13, 43.27it/s]
+Loading weights:  46%|████▌     | 462/1013 [00:31<00:10, 52.40it/s]
+Loading weights:  46%|████▋     | 469/1013 [00:32<00:12, 43.49it/s]
+Loading weights:  48%|████▊     | 484/1013 [00:32<00:13, 38.66it/s]
+Loading weights:  50%|████▉     | 506/1013 [00:32<00:09, 55.65it/s]
+Loading weights:  51%|█████     | 514/1013 [00:33<00:10, 47.30it/s]
+Loading weights:  52%|█████▏    | 527/1013 [00:33<00:09, 53.20it/s]
+Loading weights:  53%|█████▎    | 534/1013 [00:33<00:10, 43.93it/s]
+Loading weights:  54%|█████▍    | 549/1013 [00:33<00:08, 54.00it/s]
+Loading weights:  55%|█████▍    | 556/1013 [00:33<00:10, 43.39it/s]
+Loading weights:  56%|█████▋    | 571/1013 [00:34<00:08, 53.76it/s]
+Loading weights:  57%|█████▋    | 578/1013 [00:34<00:09, 43.93it/s]
+Loading weights:  59%|█████▊    | 593/1013 [00:34<00:07, 54.63it/s]
+Loading weights:  59%|█████▉    | 600/1013 [00:34<00:09, 44.43it/s]
+Loading weights:  61%|██████    | 615/1013 [00:35<00:07, 53.87it/s]
+Loading weights:  61%|██████▏   | 622/1013 [00:35<00:09, 43.32it/s]
+Loading weights:  63%|██████▎   | 637/1013 [00:35<00:06, 55.32it/s]
+Loading weights:  64%|██████▎   | 644/1013 [00:35<00:08, 44.56it/s]
+Loading weights:  69%|██████▉   | 701/1013 [00:35<00:02, 125.62it/s]
+Loading weights:  80%|████████  | 815/1013 [00:35<00:00, 304.79it/s]
+Loading weights:  93%|█████████▎| 943/1013 [00:36<00:00, 499.31it/s]
+Loading weights: 100%|██████████| 1013/1013 [00:36<00:00, 28.07it/s]
+Loaded model google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52; adapter /mnt/halo/checkpoints/gemma4-ja-self-distill-20261213-0657/checkpoint-37
+sample=0 revision=0 generated=18/54
+sample=0 revision=0 generated=36/54
+sample=0 revision=0 generated=54/54
+sample=0 revision=1 generated=18/26
+sample=0 revision=1 generated=26/26
+sample=1 revision=0 generated=18/54
+sample=1 revision=0 generated=36/54
+sample=1 revision=0 generated=54/54
+sample=1 revision=1 generated=18/27
+sample=1 revision=1 generated=27/27
+sample=2 revision=0 generated=18/54
+sample=2 revision=0 generated=36/54
+sample=2 revision=0 generated=54/54
+sample=2 revision=1 generated=18/27
+sample=2 revision=1 generated=27/27
+Stopping app - local entrypoint completed.
+[modal-client] 2026-12-14T15:45:19+0900 Timed out waiting for final app logs.
+✓ App completed. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-DQKvMNW138dIhfjpfJhab1

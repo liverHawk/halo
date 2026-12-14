@@ -1,0 +1,2690 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-iygNBib1SupS4JLVTDXzPH
+✓ Created objects.
+├── ✓ Uploaded /tmp/halo-ft-final/modal_final.py
+├── ✓ Uploaded
+│   /tmp/halo-ft-final/submission/competition/ft_gemma_length/evaluate.py
+├── ✓ Created Function train.
+├── ✓ Created Function prepare.
+├── ✓ Created Function infer.
+├── ✓ Created Function reproduce_sft.
+└── ✓ Created Function compare.
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-14 06:48:24,019 >> PyTorch: setting up devices
+/usr/local/lib/python3.12/dist-packages/transformers/hf_argparser.py:380: FutureWarning: `pad_token` is deprecated and will be removed in v2.0.0. Set `tokenizer.pad_token` directly and pass it as `processing_class` to the trainer instead.
+  obj = dtype(**inputs)
+12/14/2026 06:48:24 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+[INFO|configuration_utils.py:1037] 2026-12-14 06:48:25,612 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 06:48:25,619 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|configuration_utils.py:1037] 2026-12-14 06:48:25,620 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 06:48:25,625 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/14/2026 06:48:25 - INFO - halo.distributed.parallelism_config - ============================================================
+PARALLELISM: DATA PARALLEL
+  World: 1 (1 nodes × 1 GPUs)
+  Data parallel: 1 distinct batches
+  Gradient sync: 1 ranks
+============================================================
+12/14/2026 06:48:26 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/sft_train.jsonl] Main (rank 0)...
+12/14/2026 06:48:26 - INFO - halo.data.sources.loading - Loading dataset from local file: /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/sft_train.jsonl
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 37 examples [00:00, 8901.02 examples/s]
+12/14/2026 06:48:27 - WARNING - halo.data.sources.corpus - Dataset /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/sft_train.jsonl has no test split, using first 100 samples as test
+12/14/2026 06:48:27 - INFO - halo.data.pipeline.coordinated_map - [loading dataset /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/sft_train.jsonl] Main (rank 0) completed
+12/14/2026 06:48:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Main (rank 0)...
+
+filtering empty messages (train):   0%|          | 0/37 [00:00<?, ? examples/s]
+filtering empty messages (train): 100%|██████████| 37/37 [00:00<00:00, 7414.68 examples/s]
+12/14/2026 06:48:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (train))] Main (rank 0) completed
+12/14/2026 06:48:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Main (rank 0)...
+
+filtering empty messages (test):   0%|          | 0/37 [00:00<?, ? examples/s]
+filtering empty messages (test): 100%|██████████| 37/37 [00:00<00:00, 9521.98 examples/s]
+12/14/2026 06:48:27 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering empty messages (test))] Main (rank 0) completed
+12/14/2026 06:48:27 - INFO - halo.data.sources.loading - Training data after schema normalization: 37
+12/14/2026 06:48:27 - INFO - halo.data.sources.loading - Columns in training dataset: ['messages']
+12/14/2026 06:48:27 - INFO - halo.data.sources.loading - Test data after schema normalization: 37
+12/14/2026 06:48:27 - INFO - halo.data.sources.loading - Columns in test dataset: ['messages']
+[INFO|configuration_utils.py:1037] 2026-12-14 06:48:27,504 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 06:48:27,509 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|processing_utils.py:1513] 2026-12-14 06:48:31,398 >> loading configuration file processor_config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/processor_config.json
+[INFO|processing_utils.py:1513] 2026-12-14 06:48:31,623 >> loading configuration file processor_config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/processor_config.json
+[INFO|feature_extraction_utils.py:555] 2026-12-14 06:48:31,714 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|feature_extraction_utils.py:555] 2026-12-14 06:48:31,716 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|feature_extraction_utils.py:594] 2026-12-14 06:48:31,718 >> Feature extractor Gemma4AudioFeatureExtractor {
+  "dither": 0.0,
+  "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+  "feature_size": 128,
+  "fft_length": 512,
+  "fft_overdrive": false,
+  "frame_length": 320,
+  "hop_length": 160,
+  "input_scale_factor": 1.0,
+  "max_frequency": 8000.0,
+  "mel_floor": 0.001,
+  "min_frequency": 0.0,
+  "padding_side": "right",
+  "padding_value": 0.0,
+  "per_bin_mean": null,
+  "per_bin_stddev": null,
+  "preemphasis": 0.0,
+  "preemphasis_htk_flavor": true,
+  "return_attention_mask": true,
+  "sampling_rate": 16000
+}
+
+[INFO|image_processing_base.py:360] 2026-12-14 06:48:31,719 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|image_processing_base.py:360] 2026-12-14 06:48:31,722 >> loading configuration file preprocessor_config.json from cache at None
+[INFO|image_processing_base.py:401] 2026-12-14 06:48:31,722 >> Image processor Gemma4ImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_processor_type": "Gemma4ImageProcessor",
+  "image_seq_length": 280,
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 280,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098
+}
+
+[INFO|configuration_utils.py:1037] 2026-12-14 06:48:31,723 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 06:48:31,728 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+[INFO|video_processing_utils.py:425] 2026-12-14 06:48:34,653 >> loading configuration file video_preprocessor_config.json from cache at None
+[INFO|video_processing_utils.py:425] 2026-12-14 06:48:34,657 >> loading configuration file video_preprocessor_config.json from cache at None
+[INFO|video_processing_utils.py:466] 2026-12-14 06:48:34,658 >> Video processor Gemma4VideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 70,
+  "num_frames": 32,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "video_processor_type": "Gemma4VideoProcessor"
+}
+
+[INFO|processing_utils.py:1588] 2026-12-14 06:48:34,659 >> Processor Gemma4Processor:
+- feature_extractor: Gemma4AudioFeatureExtractor {
+  "dither": 0.0,
+  "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+  "feature_size": 128,
+  "fft_length": 512,
+  "fft_overdrive": false,
+  "frame_length": 320,
+  "hop_length": 160,
+  "input_scale_factor": 1.0,
+  "max_frequency": 8000.0,
+  "mel_floor": 0.001,
+  "min_frequency": 0.0,
+  "padding_side": "right",
+  "padding_value": 0.0,
+  "per_bin_mean": null,
+  "per_bin_stddev": null,
+  "preemphasis": 0.0,
+  "preemphasis_htk_flavor": true,
+  "return_attention_mask": true,
+  "sampling_rate": 16000
+}
+
+- image_processor: Gemma4ImageProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": false,
+  "do_rescale": true,
+  "do_resize": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_processor_type": "Gemma4ImageProcessor",
+  "image_seq_length": 280,
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 280,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098
+}
+
+- tokenizer: GemmaTokenizer(name_or_path='google/gemma-4-26B-A4B-it', vocab_size=262144, model_max_length=1000000000000000019884624838656, padding_side='left', truncation_side='right', special_tokens={'bos_token': '<bos>', 'eos_token': '<eos>', 'unk_token': '<unk>', 'pad_token': '<pad>', 'mask_token': '<mask>', 'audio_token': '<|audio|>', 'boa_token': '<|audio>', 'boi_token': '<|image>', 'eoa_token': '<audio|>', 'eoc_token': '<channel|>', 'eoi_token': '<image|>', 'eot_token': '<turn|>', 'escape_token': '<|"|>', 'etc_token': '<tool_call|>', 'etd_token': '<tool|>', 'etr_token': '<tool_response|>', 'image_token': '<|image|>', 'soc_token': '<|channel>', 'sot_token': '<|turn>', 'stc_token': '<|tool_call>', 'std_token': '<|tool>', 'str_token': '<|tool_response>', 'think_token': '<|think|>'}, added_tokens_decoder={
+        0: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        1: AddedToken("<eos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        2: AddedToken("<bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        3: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        4: AddedToken("<mask>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        46: AddedToken("<|tool>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        47: AddedToken("<tool|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        48: AddedToken("<|tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        49: AddedToken("<tool_call|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        50: AddedToken("<|tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        51: AddedToken("<tool_response|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        52: AddedToken("<|"|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        98: AddedToken("<|think|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        100: AddedToken("<|channel>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        101: AddedToken("<channel|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        105: AddedToken("<|turn>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        106: AddedToken("<turn|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        255999: AddedToken("<|image>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        256000: AddedToken("<|audio>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258880: AddedToken("<|image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258881: AddedToken("<|audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258882: AddedToken("<image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258883: AddedToken("<audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258884: AddedToken("<|video|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+- video_processor: Gemma4VideoProcessor {
+  "do_convert_rgb": true,
+  "do_normalize": true,
+  "do_rescale": true,
+  "do_resize": true,
+  "do_sample_frames": true,
+  "image_mean": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "image_std": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "max_soft_tokens": 70,
+  "num_frames": 32,
+  "patch_size": 16,
+  "pooling_kernel_size": 3,
+  "resample": 3,
+  "rescale_factor": 0.00392156862745098,
+  "return_metadata": false,
+  "video_processor_type": "Gemma4VideoProcessor"
+}
+
+
+{
+  "audio_ms_per_token": 40,
+  "audio_seq_length": 750,
+  "feature_extractor": {
+    "dither": 0.0,
+    "feature_extractor_type": "Gemma4AudioFeatureExtractor",
+    "feature_size": 128,
+    "fft_length": 512,
+    "fft_overdrive": false,
+    "frame_length": 320,
+    "hop_length": 160,
+    "input_scale_factor": 1.0,
+    "max_frequency": 8000.0,
+    "mel_floor": 0.001,
+    "min_frequency": 0.0,
+    "padding_side": "right",
+    "padding_value": 0.0,
+    "per_bin_mean": null,
+    "per_bin_stddev": null,
+    "preemphasis": 0.0,
+    "preemphasis_htk_flavor": true,
+    "return_attention_mask": true,
+    "sampling_rate": 16000
+  },
+  "image_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": false,
+    "do_rescale": true,
+    "do_resize": true,
+    "image_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_processor_type": "Gemma4ImageProcessor",
+    "image_seq_length": 280,
+    "image_std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_soft_tokens": 280,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098
+  },
+  "image_seq_length": 280,
+  "processor_class": "Gemma4Processor",
+  "video_processor": {
+    "do_convert_rgb": true,
+    "do_normalize": true,
+    "do_rescale": true,
+    "do_resize": true,
+    "do_sample_frames": true,
+    "image_mean": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "image_std": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "max_soft_tokens": 70,
+    "num_frames": 32,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "resample": 3,
+    "rescale_factor": 0.00392156862745098,
+    "return_metadata": false,
+    "video_processor_type": "Gemma4VideoProcessor"
+  }
+}
+
+
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]
+Fetching 11 files: 100%|██████████| 11/11 [00:00<00:00, 1758.82it/s]
+[INFO|configuration_utils.py:1037] 2026-12-14 06:48:34,926 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 06:48:34,931 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/14/2026 06:48:34 - WARNING - halo.models.attention.backend_setup - Wide-head SDPA patch: forcing mem-efficient SDPA and use_gqa_in_sdpa=False PROCESS-GLOBALLY — every other sdpa model in this process (e.g. a frozen teacher beside a narrower-headed policy) takes the manual-KV-repeat path too (numerics identical; perf/memory only).
+12/14/2026 06:48:34 - INFO - halo.models.attention.backend_setup - Forced mem-efficient SDPA + manual KV repeat for heads wider than 256 (unlocks seq>20k by avoiding the math kernel's score matrix)
+12/14/2026 06:48:34 - INFO - halo.models.attention.sdpa_flex_sliding - Registered attention 'sdpa_flex_sliding': masked causal layers (sliding windows, packed documents) on compiled block-sparse FlexAttention, mem-efficient-only global layers on matmul attention or, on packed rows past its budget, per-document mem-efficient attention, the rest on SDPA.
+12/14/2026 06:48:34 - INFO - halo.model_loading.liger.dispatch - Liger Kernel not available for model_type=gemma4; falling back to text sub-config model_type=gemma4_text (toolkit applier)
+12/14/2026 06:48:34 - INFO - halo.model_loading.liger.dispatch - Applying Liger Kernel for gemma4_text: {'rope': False, 'cross_entropy': True, 'fused_linear_cross_entropy': False, 'rms_norm': True, 'geglu': True}
+12/14/2026 06:48:34 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to gemma4_text: apply_liger_kernel_to_gemma4_text(), RMSNorm(Gemma4RMSNorm), GLU(Gemma4TextMLP), CrossEntropy
+12/14/2026 06:48:34 - INFO - halo.model_loading.liger.dispatch - ✓ Liger Kernel applied for gemma4_text
+[INFO|configuration_utils.py:1037] 2026-12-14 06:48:34,957 >> loading configuration file config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json
+[INFO|configuration_utils.py:1109] 2026-12-14 06:48:34,963 >> Model config Gemma4Config {
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/14/2026 06:48:37 - WARNING - halo.distributed.expert_parallel.config - Distributed not initialized - using single process mode
+12/14/2026 06:48:37 - INFO - halo.distributed.expert_parallel.config - EP Config (node-local): ep_size=1, ep_group_size=1, world_size=1
+12/14/2026 06:48:37 - INFO - halo.distributed.expert_parallel.config -   NVLink domains=1, GPUs/domain=1
+12/14/2026 06:48:37 - INFO - halo.distributed.expert_parallel.config -   Gradient sync: 1 ranks
+12/14/2026 06:48:37 - INFO - halo.distributed.expert_parallel.config - EP and DP work orthogonally - experts can receive tokens from any batch
+[INFO|modeling_utils.py:764] 2026-12-14 06:48:37,392 >> loading weights file model.safetensors from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-14 06:48:37,396 >> Generate config GenerationConfig {
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+
+Loading weights:   0%|          | 0/1013 [00:00<?, ?it/s]
+Loading weights:   0%|          | 2/1013 [00:10<1:26:13,  5.12s/it]
+Loading weights:   0%|          | 3/1013 [00:14<1:18:11,  4.65s/it]
+Loading weights:   2%|▏         | 25/1013 [00:14<05:36,  2.94it/s]
+Loading weights:   3%|▎         | 31/1013 [00:14<04:21,  3.75it/s]
+Loading weights:   5%|▍         | 47/1013 [00:15<02:14,  7.19it/s]
+Loading weights:   5%|▌         | 53/1013 [00:15<01:58,  8.13it/s]
+Loading weights:   7%|▋         | 69/1013 [00:15<01:09, 13.50it/s]
+Loading weights:   7%|▋         | 75/1013 [00:16<01:16, 12.20it/s]
+Loading weights:   9%|▉         | 90/1013 [00:16<00:49, 18.50it/s]
+Loading weights:   9%|▉         | 95/1013 [00:16<00:52, 17.53it/s]
+Loading weights:  11%|█         | 110/1013 [00:17<00:35, 25.10it/s]
+Loading weights:  11%|█▏        | 115/1013 [00:18<01:02, 14.38it/s]
+Loading weights:  13%|█▎        | 134/1013 [00:18<00:37, 23.52it/s]
+Loading weights:  14%|█▎        | 139/1013 [00:18<00:41, 21.16it/s]
+Loading weights:  15%|█▌        | 156/1013 [00:19<00:27, 30.99it/s]
+Loading weights:  16%|█▌        | 162/1013 [00:19<00:31, 26.84it/s]
+Loading weights:  18%|█▊        | 178/1013 [00:19<00:23, 36.29it/s]
+Loading weights:  18%|█▊        | 184/1013 [00:19<00:27, 30.31it/s]
+Loading weights:  20%|█▉        | 200/1013 [00:20<00:20, 40.34it/s]
+Loading weights:  20%|██        | 206/1013 [00:20<00:25, 32.25it/s]
+Loading weights:  22%|██▏       | 222/1013 [00:20<00:18, 42.14it/s]
+Loading weights:  23%|██▎       | 228/1013 [00:21<00:23, 32.90it/s]
+Loading weights:  24%|██▍       | 244/1013 [00:21<00:24, 31.70it/s]
+Loading weights:  26%|██▌       | 265/1013 [00:21<00:16, 44.65it/s]
+Loading weights:  27%|██▋       | 271/1013 [00:22<00:20, 35.86it/s]
+Loading weights:  28%|██▊       | 287/1013 [00:22<00:16, 44.63it/s]
+Loading weights:  29%|██▉       | 293/1013 [00:22<00:20, 35.43it/s]
+Loading weights:  31%|███       | 309/1013 [00:22<00:15, 45.20it/s]
+Loading weights:  31%|███       | 315/1013 [00:23<00:19, 35.22it/s]
+Loading weights:  32%|███▏      | 327/1013 [00:23<00:17, 40.21it/s]
+Loading weights:  33%|███▎      | 332/1013 [00:23<00:21, 31.64it/s]
+Loading weights:  35%|███▍      | 353/1013 [00:24<00:19, 34.73it/s]
+Loading weights:  37%|███▋      | 375/1013 [00:24<00:13, 48.52it/s]
+Loading weights:  38%|███▊      | 381/1013 [00:24<00:16, 38.83it/s]
+Loading weights:  39%|███▉      | 396/1013 [00:25<00:13, 45.96it/s]
+Loading weights:  40%|███▉      | 402/1013 [00:25<00:17, 35.87it/s]
+Loading weights:  41%|████▏     | 418/1013 [00:25<00:12, 45.85it/s]
+Loading weights:  42%|████▏     | 424/1013 [00:26<00:16, 35.88it/s]
+Loading weights:  43%|████▎     | 440/1013 [00:26<00:12, 46.97it/s]
+Loading weights:  44%|████▍     | 446/1013 [00:26<00:15, 36.07it/s]
+Loading weights:  46%|████▌     | 462/1013 [00:26<00:11, 46.24it/s]
+Loading weights:  46%|████▌     | 468/1013 [00:27<00:15, 35.54it/s]
+Loading weights:  48%|████▊     | 484/1013 [00:27<00:11, 45.77it/s]
+Loading weights:  48%|████▊     | 490/1013 [00:27<00:14, 35.59it/s]
+Loading weights:  50%|████▉     | 506/1013 [00:27<00:11, 45.59it/s]
+Loading weights:  51%|█████     | 512/1013 [00:28<00:14, 35.52it/s]
+Loading weights:  52%|█████▏    | 527/1013 [00:28<00:14, 32.41it/s]
+Loading weights:  54%|█████▍    | 549/1013 [00:28<00:09, 46.92it/s]
+Loading weights:  55%|█████▍    | 555/1013 [00:29<00:12, 37.48it/s]
+Loading weights:  56%|█████▋    | 571/1013 [00:29<00:09, 46.58it/s]
+Loading weights:  57%|█████▋    | 577/1013 [00:29<00:11, 36.50it/s]
+Loading weights:  59%|█████▊    | 593/1013 [00:30<00:09, 46.48it/s]
+Loading weights:  59%|█████▉    | 599/1013 [00:30<00:11, 35.74it/s]
+Loading weights:  61%|██████    | 615/1013 [00:30<00:08, 45.88it/s]
+Loading weights:  61%|██████▏   | 621/1013 [00:30<00:10, 35.97it/s]
+Loading weights:  63%|██████▎   | 637/1013 [00:31<00:08, 45.86it/s]
+Loading weights:  63%|██████▎   | 643/1013 [00:31<00:10, 35.41it/s]
+Loading weights:  68%|██████▊   | 692/1013 [00:31<00:03, 93.89it/s]
+Loading weights:  77%|███████▋  | 776/1013 [00:31<00:01, 209.47it/s]
+Loading weights:  85%|████████▌ | 864/1013 [00:31<00:00, 330.27it/s]
+Loading weights:  96%|█████████▌| 972/1013 [00:31<00:00, 477.75it/s]
+Loading weights: 100%|██████████| 1013/1013 [00:31<00:00, 31.72it/s]
+[INFO|configuration_utils.py:1110] 2026-12-14 06:49:14,277 >> loading configuration file generation_config.json from cache at /mnt/halo/hf/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-14 06:49:14,277 >> Generate config GenerationConfig {
+  "bos_token_id": 2,
+  "do_sample": true,
+  "eos_token_id": [
+    1,
+    106,
+    50
+  ],
+  "pad_token_id": 0,
+  "temperature": 1.0,
+  "top_k": 64,
+  "top_p": 0.95
+}
+
+12/14/2026 06:49:14 - INFO - halo.model_loading.buffer_repair - Fixed 3 rotary embedding inv_freq buffer(s) to float32
+12/14/2026 06:49:14 - INFO - halo.model_loading.buffer_repair - Fixed 1 non-persistent buffer(s)
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.config - EP Config finalized: ep_size=1 distribution, ep_group_size=1, 128 experts
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.config -   - Global rank 0, EP rank 0: 128 experts (indices 0-127)
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.config - Expert and Data Parallelism work orthogonally:
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.config -   - 1 ranks total, 1 EP groups
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.config -   - Each EP group has 1 ranks, 1-way expert distribution
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.config -   - All 1 ranks participate in gradient sync (DP)
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.0.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.1.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.2.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.3.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.4.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.5.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.6.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.7.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.8.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.9.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.10.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.11.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.12.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.13.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.14.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.15.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.16.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.17.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.18.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.19.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.20.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.21.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.22.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.23.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.24.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.25.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.26.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.27.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.28.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.language_model.layers.29.experts (Gemma4TextExperts) -> EPGemma4MoELayer
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPGemma4MoELayer: 128/128 experts per EP rank, wire_width=2816, grouped_mm=True, glu_combine=gelu_tanh, fp32_router=False, fp32_experts=False
+12/14/2026 06:49:14 - INFO - halo.distributed.expert_parallel.parallelize - Patched 30 MoE layers for EP with DeepEP
+12/14/2026 06:49:14 - INFO - halo.model_loading.parallel.loader - Model loaded with Grouped GEMM EP layers (no EP distribution)
+12/14/2026 06:49:14 - INFO - halo.entrypoints.model_setup - Loaded VLM model: Gemma4ForConditionalGeneration
+/workspace/halo/model_loading/parallel/peft_setup.py:304: UserWarning: Excluded 108 of 223 lora_target_modules matches from PEFT injection — 108 hold their weight in a child module (e.g. model.vision_tower.encoder.layers.0.self_attn.q_proj, a Gemma4ClippableLinear, whose weight is in its child linear: target q_proj.linear). No stock LoRA adapter fits those; the other 115 module(s) are adapted.
+  _exclude_unadaptable_lora_targets(model, peft_config, matched)
+12/14/2026 06:49:14 - INFO - halo.entrypoints.model_setup - Tokenizer: GemmaTokenizer(name_or_path='google/gemma-4-26B-A4B-it', vocab_size=262144, model_max_length=4096, padding_side='right', truncation_side='right', special_tokens={'bos_token': '<bos>', 'eos_token': '<eos>', 'unk_token': '<unk>', 'pad_token': '<pad>', 'mask_token': '<mask>', 'audio_token': '<|audio|>', 'boa_token': '<|audio>', 'boi_token': '<|image>', 'eoa_token': '<audio|>', 'eoc_token': '<channel|>', 'eoi_token': '<image|>', 'eot_token': '<turn|>', 'escape_token': '<|"|>', 'etc_token': '<tool_call|>', 'etd_token': '<tool|>', 'etr_token': '<tool_response|>', 'image_token': '<|image|>', 'soc_token': '<|channel>', 'sot_token': '<|turn>', 'stc_token': '<|tool_call>', 'std_token': '<|tool>', 'str_token': '<|tool_response>', 'think_token': '<|think|>'}, added_tokens_decoder={
+        0: AddedToken("<pad>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        1: AddedToken("<eos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        2: AddedToken("<bos>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        3: AddedToken("<unk>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        4: AddedToken("<mask>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        46: AddedToken("<|tool>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        47: AddedToken("<tool|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        48: AddedToken("<|tool_call>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        49: AddedToken("<tool_call|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        50: AddedToken("<|tool_response>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        51: AddedToken("<tool_response|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        52: AddedToken("<|"|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        98: AddedToken("<|think|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        100: AddedToken("<|channel>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        101: AddedToken("<channel|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        105: AddedToken("<|turn>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        106: AddedToken("<turn|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        255999: AddedToken("<|image>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        256000: AddedToken("<|audio>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258880: AddedToken("<|image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258881: AddedToken("<|audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258882: AddedToken("<image|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258883: AddedToken("<audio|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+        258884: AddedToken("<|video|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+12/14/2026 06:49:14 - INFO - halo.entrypoints.model_setup - Model config: Gemma4Config {
+  "_halo_liger_applied_config": {
+    "cross_entropy": true,
+    "fused_linear_cross_entropy": false,
+    "geglu": true,
+    "rms_norm": true,
+    "rope": false
+  },
+  "_halo_sinks_reset": true,
+  "architectures": [
+    "Gemma4ForConditionalGeneration"
+  ],
+  "audio_config": null,
+  "audio_token_id": 258881,
+  "boa_token_id": 256000,
+  "boi_token_id": 255999,
+  "dtype": "bfloat16",
+  "eoa_token_id": 258883,
+  "eoa_token_index": 258883,
+  "eoi_token_id": 258882,
+  "eos_token_id": [
+    1,
+    106
+  ],
+  "image_token_id": 258880,
+  "initializer_range": 0.02,
+  "model_type": "gemma4",
+  "text_config": {
+    "_halo_liger_applied_config": {
+      "cross_entropy": true,
+      "fused_linear_cross_entropy": false,
+      "geglu": true,
+      "rms_norm": true,
+      "rope": false
+    },
+    "_halo_sinks_reset": true,
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "attention_k_eq_v": true,
+    "bos_token_id": 2,
+    "dtype": "bfloat16",
+    "enable_moe_block": true,
+    "eos_token_id": 1,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 256,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 2816,
+    "hidden_size_per_layer_input": 0,
+    "initializer_range": 0.02,
+    "intermediate_size": 2112,
+    "layer_types": [
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "sliding_attention",
+      "full_attention"
+    ],
+    "max_position_embeddings": 262144,
+    "model_type": "gemma4_text",
+    "moe_intermediate_size": 704,
+    "num_attention_heads": 16,
+    "num_experts": 128,
+    "num_hidden_layers": 30,
+    "num_key_value_heads": 8,
+    "num_kv_shared_layers": 0,
+    "pad_token_id": 0,
+    "per_layer_config": {
+      "05": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "11": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "17": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "23": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      },
+      "29": {
+        "head_dim": 512,
+        "num_key_value_heads": 2
+      }
+    },
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "full_attention": {
+        "partial_rotary_factor": 0.25,
+        "rope_theta": 1000000.0,
+        "rope_type": "proportional"
+      },
+      "sliding_attention": {
+        "rope_theta": 10000.0,
+        "rope_type": "default"
+      }
+    },
+    "sliding_window": 1024,
+    "tie_word_embeddings": true,
+    "top_k_experts": 8,
+    "use_bidirectional_attention": "vision",
+    "use_cache": true,
+    "use_double_wide_mlp": false,
+    "vocab_size": 262144,
+    "vocab_size_per_layer_input": 262144
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "video_token_id": 258884,
+  "vision_config": {
+    "attention_bias": false,
+    "attention_dropout": 0.0,
+    "default_output_length": 280,
+    "dtype": "bfloat16",
+    "global_head_dim": 72,
+    "head_dim": 72,
+    "hidden_activation": "gelu_pytorch_tanh",
+    "hidden_size": 1152,
+    "initializer_range": 0.02,
+    "intermediate_size": 4304,
+    "max_position_embeddings": 131072,
+    "model_type": "gemma4_vision",
+    "num_attention_heads": 16,
+    "num_hidden_layers": 27,
+    "num_key_value_heads": 16,
+    "patch_size": 16,
+    "pooling_kernel_size": 3,
+    "position_embedding_size": 10240,
+    "rms_norm_eps": 1e-06,
+    "rope_parameters": {
+      "rope_theta": 100.0,
+      "rope_type": "axial"
+    },
+    "standardize": true,
+    "use_clipped_linears": false
+  },
+  "vision_soft_tokens_per_image": 280
+}
+
+12/14/2026 06:49:14 - WARNING - halo.data.pipeline.map_cache_key - Dataset-map cache fingerprint for build_chat_row_processor.<locals>.process_row skips a value of type dict it cannot fingerprint — changes to that value will NOT invalidate the cache. If it affects the map output, thread it through cache_key_extras.
+12/14/2026 06:49:17 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0)...
+
+Processing dataset (num_proc=18):   0%|          | 0/37 [00:00<?, ? examples/s]
+Processing dataset (num_proc=18):   3%|▎         | 1/37 [00:02<01:28,  2.46s/ examples]
+Processing dataset (num_proc=18):  11%|█         | 4/37 [00:02<00:16,  2.00 examples/s]
+Processing dataset (num_proc=18):  16%|█▌        | 6/37 [00:02<00:09,  3.26 examples/s]
+Processing dataset (num_proc=18):  30%|██▉       | 11/37 [00:02<00:03,  7.54 examples/s]
+Processing dataset (num_proc=18):  38%|███▊      | 14/37 [00:02<00:02,  9.38 examples/s]
+Processing dataset (num_proc=18):  46%|████▌     | 17/37 [00:03<00:01, 12.04 examples/s]
+Processing dataset (num_proc=18):  54%|█████▍    | 20/37 [00:03<00:01, 14.02 examples/s]
+Processing dataset (num_proc=18):  70%|███████   | 26/37 [00:03<00:00, 19.33 examples/s]
+Processing dataset (num_proc=18):  81%|████████  | 30/37 [00:03<00:00, 21.37 examples/s]
+Processing dataset (num_proc=18): 100%|██████████| 37/37 [00:03<00:00,  9.27 examples/s]
+
+Processing dataset (num_proc=18):   0%|          | 0/37 [00:00<?, ? examples/s]
+Processing dataset (num_proc=18):   3%|▎         | 1/37 [00:02<01:22,  2.30s/ examples]
+Processing dataset (num_proc=18):  11%|█         | 4/37 [00:02<00:15,  2.14 examples/s]
+Processing dataset (num_proc=18):  16%|█▌        | 6/37 [00:02<00:09,  3.37 examples/s]
+Processing dataset (num_proc=18):  24%|██▍       | 9/37 [00:02<00:04,  5.88 examples/s]
+Processing dataset (num_proc=18):  32%|███▏      | 12/37 [00:02<00:03,  7.63 examples/s]
+Processing dataset (num_proc=18):  49%|████▊     | 18/37 [00:03<00:01, 13.96 examples/s]
+Processing dataset (num_proc=18):  59%|█████▉    | 22/37 [00:03<00:00, 16.97 examples/s]
+Processing dataset (num_proc=18):  76%|███████▌  | 28/37 [00:03<00:00, 21.03 examples/s]
+Processing dataset (num_proc=18):  92%|█████████▏| 34/37 [00:03<00:00, 25.81 examples/s]
+Processing dataset (num_proc=18): 100%|██████████| 37/37 [00:03<00:00,  9.44 examples/s]
+12/14/2026 06:49:29 - INFO - halo.data.pipeline.coordinated_map - [map operation (Processing dataset)] Main (rank 0) completed
+12/14/2026 06:49:29 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0)...
+
+filtering rejected input_ids (num_proc=18):   0%|          | 0/37 [00:00<?, ? examples/s]
+filtering rejected input_ids (num_proc=18):   8%|▊         | 3/37 [00:00<00:06,  4.95 examples/s]
+filtering rejected input_ids (num_proc=18): 100%|██████████| 37/37 [00:00<00:00, 42.68 examples/s]
+
+filtering rejected input_ids (num_proc=18):   0%|          | 0/37 [00:00<?, ? examples/s]
+filtering rejected input_ids (num_proc=18):   8%|▊         | 3/37 [00:00<00:06,  5.17 examples/s]
+filtering rejected input_ids (num_proc=18): 100%|██████████| 37/37 [00:00<00:00, 44.18 examples/s]
+12/14/2026 06:49:31 - INFO - halo.data.pipeline.coordinated_map - [filter operation (filtering rejected input_ids)] Main (rank 0) completed
+12/14/2026 06:49:31 - INFO - halo.data.pipeline.rejected_rows - Filtered out 0/74 examples (0.0%) rejected during processing (checked via input_ids)
+12/14/2026 06:49:31 - INFO - halo.data.collators.factory - 📝 Using DataCollatorForCompletionOnlyLM
+12/14/2026 06:49:31 - INFO - halo.entrypoints.data_setup - Example(s) from train dataset:
+12/14/2026 06:49:31 - INFO - halo.entrypoints.data_setup - {'input_ids': [2, 105, 2364, 107, 229197, 94951, 236945, 31818, 112674, 241837, 238665, 237000, 12071, 4042, 85001, 237457, 3652, 236924, 108, 88347, 236787, 47310, 236945, 30886, 64108, 80279, 236951, 236810, 236810, 237871, 145688, 237221, 236812, 236812, 237871, 17118, 237214, 237007, 237208, 238496, 49391, 236924, 107, 31818, 110693, 236797, 11962, 85643, 237474, 63045, 237378, 48171, 177698, 104073, 237264, 236951, 32651, 236945, 3469, 825, 237007, 237311, 66268, 236924, 239026, 239551, 237510, 237322, 238218, 238013, 237322, 238251, 32742, 237322, 56547, 44939, 177698, 237156, 237311, 66268, 236924, 238035, 237236, 237048, 67591, 3652, 236924, 108, 110053, 30886, 236787, 107, 238618, 239324, 223048, 40953, 231544, 237048, 236951, 238134, 237401, 238845, 131778, 66247, 237261, 237051, 123704, 36735, 237653, 11538, 241186, 231042, 239843, 237000, 238120, 141784, 236924, 173506, 237589, 239358, 236945, 240801, 238211, 237053, 44675, 237007, 236951, 66247, 38869, 40953, 231544, 71431, 237653, 210474, 26703, 3547, 45481, 16465, 26006, 236924, 118892, 61311, 237000, 68151, 17011, 67583, 237007, 241186, 113893, 237010, 236951, 49482, 185084, 237000, 16465, 44345, 237032, 172959, 13977, 51355, 237051, 189359, 237000, 64388, 237653, 54605, 95509, 236924, 237653, 237748, 37670, 237048, 61311, 236945, 125131, 237205, 57885, 22128, 238971, 152120, 3652, 236924, 241186, 10215, 23558, 238192, 51646, 241783, 237051, 237748, 141784, 237053, 236951, 56762, 236945, 240626, 237261, 237512, 237961, 239472, 46943, 41368, 237048, 145581, 54178, 196464, 237007, 240124, 11914, 236924, 59474, 84279, 9450, 212337, 226962, 34225, 56979, 237589, 61697, 45481, 237725, 237237, 193244, 210904, 237051, 239050, 200655, 236924, 239358, 230884, 241152, 238595, 238331, 238896, 69134, 236951, 241500, 118156, 10965, 209499, 13413, 13389, 61670, 183775, 31821, 36816, 21843, 238360, 11914, 236924, 231544, 237048, 238367, 176243, 12675, 185084, 236945, 239599, 237000, 99913, 239087, 237051, 93919, 236951, 212337, 5077, 239666, 7987, 70622, 64108, 80279, 46715, 157155, 27688, 237776, 11914, 236924, 108, 23991, 169008, 105350, 56547, 14606, 87580, 237473, 49391, 236924, 34084, 237512, 31818, 56159, 142081, 237048, 238211, 80742, 237007, 15142, 236924, 106, 107, 105, 4368, 107, 238618, 239324, 223048, 40953, 231544, 237048, 236951, 238134, 237401, 238845, 131778, 237009, 239843, 237000, 66247, 172959, 237874, 237653, 237105, 241186, 237051, 238120, 141784, 236924, 237653, 237748, 37670, 237048, 61311, 125131, 237205, 238446, 237505, 238971, 152120, 3652, 236924, 106, 107], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/14/2026 06:49:31 - INFO - halo.entrypoints.data_setup - Example(s) from test dataset:
+12/14/2026 06:49:31 - INFO - halo.entrypoints.data_setup - {'input_ids': [2, 105, 2364, 107, 229197, 94951, 236945, 31818, 112674, 241837, 238665, 237000, 12071, 4042, 85001, 237457, 3652, 236924, 108, 88347, 236787, 47310, 236945, 30886, 64108, 80279, 236951, 236810, 236810, 237871, 145688, 237221, 236812, 236812, 237871, 17118, 237214, 237007, 237208, 238496, 49391, 236924, 107, 31818, 110693, 236797, 11962, 85643, 237474, 63045, 237378, 48171, 177698, 104073, 237264, 236951, 32651, 236945, 3469, 825, 237007, 237311, 66268, 236924, 239026, 239551, 237510, 237322, 238218, 238013, 237322, 238251, 32742, 237322, 56547, 44939, 177698, 237156, 237311, 66268, 236924, 238035, 237236, 237048, 67591, 3652, 236924, 108, 110053, 30886, 236787, 107, 238618, 239324, 223048, 40953, 231544, 237048, 236951, 238134, 237401, 238845, 131778, 66247, 237261, 237051, 123704, 36735, 237653, 11538, 241186, 231042, 239843, 237000, 238120, 141784, 236924, 173506, 237589, 239358, 236945, 240801, 238211, 237053, 44675, 237007, 236951, 66247, 38869, 40953, 231544, 71431, 237653, 210474, 26703, 3547, 45481, 16465, 26006, 236924, 118892, 61311, 237000, 68151, 17011, 67583, 237007, 241186, 113893, 237010, 236951, 49482, 185084, 237000, 16465, 44345, 237032, 172959, 13977, 51355, 237051, 189359, 237000, 64388, 237653, 54605, 95509, 236924, 237653, 237748, 37670, 237048, 61311, 236945, 125131, 237205, 57885, 22128, 238971, 152120, 3652, 236924, 241186, 10215, 23558, 238192, 51646, 241783, 237051, 237748, 141784, 237053, 236951, 56762, 236945, 240626, 237261, 237512, 237961, 239472, 46943, 41368, 237048, 145581, 54178, 196464, 237007, 240124, 11914, 236924, 59474, 84279, 9450, 212337, 226962, 34225, 56979, 237589, 61697, 45481, 237725, 237237, 193244, 210904, 237051, 239050, 200655, 236924, 239358, 230884, 241152, 238595, 238331, 238896, 69134, 236951, 241500, 118156, 10965, 209499, 13413, 13389, 61670, 183775, 31821, 36816, 21843, 238360, 11914, 236924, 231544, 237048, 238367, 176243, 12675, 185084, 236945, 239599, 237000, 99913, 239087, 237051, 93919, 236951, 212337, 5077, 239666, 7987, 70622, 64108, 80279, 46715, 157155, 27688, 237776, 11914, 236924, 108, 23991, 169008, 105350, 56547, 14606, 87580, 237473, 49391, 236924, 34084, 237512, 31818, 56159, 142081, 237048, 238211, 80742, 237007, 15142, 236924, 106, 107, 105, 4368, 107, 238618, 239324, 223048, 40953, 231544, 237048, 236951, 238134, 237401, 238845, 131778, 237009, 239843, 237000, 66247, 172959, 237874, 237653, 237105, 241186, 237051, 238120, 141784, 236924, 237653, 237748, 37670, 237048, 61311, 125131, 237205, 238446, 237505, 238971, 152120, 3652, 236924, 106, 107], 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+12/14/2026 06:49:31 - WARNING - accelerate.utils.other - Detected kernel version 4.19.0, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+12/14/2026 06:49:31 - INFO - halo.trainers.construction.accelerator - Created Accelerator with distributed_type: DistributedType.NO
+12/14/2026 06:49:31 - INFO - halo.trainers.construction.accelerator - Disabled native_amp to prevent fp32 output conversion (avoids OOM for long sequences)
+12/14/2026 06:49:31 - INFO - halo.trainers.distributed_trainer -   Optimizer: AdamWBF16 (stochastic rounding, 6B/param)
+12/14/2026 06:49:31 - INFO - halo.trainers.parallelism.mode_setup -   Aligned 230 trainable PEFT param tensors (adapters + modules_to_save) to torch.bfloat16
+12/14/2026 06:49:31 - INFO - halo.trainers.parallelism.mode_setup - ✓ EP mode configured
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+12/14/2026 06:49:31 - INFO - halo.models.gradient_checkpointing - Gradient checkpointing enabled on 58 modules (kwargs={'use_reentrant': True}, every_n_layers=1)
+12/14/2026 06:49:31 - INFO - halo.entrypoints.script - Starting SFT training (mode: gmm)...
+12/14/2026 06:49:31 - INFO - halo.entrypoints.script -   DP size: 1
+12/14/2026 06:49:31 - INFO - halo.entrypoints.script -   Attention: sdpa_flex_sliding
+12/14/2026 06:49:31 - INFO - halo.entrypoints.script -   modality: text
+12/14/2026 06:49:32 - INFO - halo.optimizers.adamw_bf16 - ✓ AdamWBF16 optimizer: 11.5M bf16 params (SR, fused Triton step, up to 256 per launch), 0.0M fp32 params (standard)
+[INFO|trainer.py:1618] 2026-12-14 06:49:32,177 >> ***** Running training *****
+[INFO|trainer.py:1619] 2026-12-14 06:49:32,177 >>   Num examples = 37
+[INFO|trainer.py:1620] 2026-12-14 06:49:32,177 >>   Num Epochs = 1
+[INFO|trainer.py:1621] 2026-12-14 06:49:32,177 >>   Num update steps per epoch = 37
+[INFO|trainer.py:1622] 2026-12-14 06:49:32,177 >>   Instantaneous batch size per device = 1
+[INFO|trainer.py:1625] 2026-12-14 06:49:32,177 >>   Total train batch size (w. parallel, distributed & accumulation) = 1
+[INFO|trainer.py:1626] 2026-12-14 06:49:32,177 >>   Gradient Accumulation steps = 1
+[INFO|trainer.py:1627] 2026-12-14 06:49:32,177 >>   Total optimization steps = 37
+[INFO|trainer.py:1628] 2026-12-14 06:49:32,181 >>   Number of trainable parameters = 11,489,280
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -
+===== Model view inside Trainer =====
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - PeftModelForCausalLM(
+  (base_model): LoraModel(
+    (model): Gemma4ForConditionalGeneration(
+      (model): Gemma4Model(
+        (vision_tower): Gemma4VisionModel(
+          (patch_embedder): Gemma4VisionPatchEmbedder(
+            (input_proj): Linear(in_features=768, out_features=1152, bias=False)
+          )
+          (encoder): Gemma4VisionEncoder(
+            (rotary_emb): Gemma4VisionRotaryEmbedding()
+            (layers): ModuleList(
+              (0-26): 27 x Gemma4VisionEncoderLayer(
+                (self_attn): Gemma4VisionAttention(
+                  (q_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=1152, out_features=1152, bias=False)
+                  )
+                  (k_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=1152, out_features=1152, bias=False)
+                  )
+                  (v_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=1152, out_features=1152, bias=False)
+                  )
+                  (o_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=1152, out_features=1152, bias=False)
+                  )
+                  (q_norm): Gemma4RMSNorm()
+                  (k_norm): Gemma4RMSNorm()
+                  (v_norm): Gemma4RMSNorm()
+                )
+                (mlp): Gemma4VisionMLP(
+                  (gate_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=1152, out_features=4304, bias=False)
+                  )
+                  (up_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=1152, out_features=4304, bias=False)
+                  )
+                  (down_proj): Gemma4ClippableLinear(
+                    (linear): Linear(in_features=4304, out_features=1152, bias=False)
+                  )
+                  (act_fn): GELUTanh()
+                )
+                (input_layernorm): Gemma4RMSNorm()
+                (post_attention_layernorm): Gemma4RMSNorm()
+                (pre_feedforward_layernorm): Gemma4RMSNorm()
+                (post_feedforward_layernorm): Gemma4RMSNorm()
+              )
+            )
+          )
+          (pooler): Gemma4VisionPooler()
+        )
+        (language_model): Gemma4TextModel(
+          (embed_tokens): Gemma4TextScaledWordEmbedding(262144, 2816, padding_idx=0)
+          (layers): ModuleList(
+            (0-4): 5 x Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (5): Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=8192, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=8192, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (6-10): 5 x Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (11): Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=8192, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=8192, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (12-16): 5 x Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (17): Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=8192, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=8192, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (18-22): 5 x Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (23): Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=8192, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=8192, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (24-28): 5 x Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=4096, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=4096, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (v_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=2048, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2048, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=4096, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=4096, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+            (29): Gemma4TextDecoderLayer(
+              (self_attn): Gemma4TextAttention(
+                (q_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=8192, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=8192, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (q_norm): Gemma4RMSNorm()
+                (k_norm): Gemma4RMSNorm()
+                (v_norm): Gemma4RMSNorm()
+                (k_proj): lora.Linear(
+                  (base_layer): Linear(in_features=2816, out_features=1024, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=2816, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=1024, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+                (o_proj): lora.Linear(
+                  (base_layer): Linear(in_features=8192, out_features=2816, bias=False)
+                  (lora_dropout): ModuleDict(
+                    (default): Dropout(p=0.05, inplace=False)
+                  )
+                  (lora_A): ModuleDict(
+                    (default): Linear(in_features=8192, out_features=16, bias=False)
+                  )
+                  (lora_B): ModuleDict(
+                    (default): Linear(in_features=16, out_features=2816, bias=False)
+                  )
+                  (lora_embedding_A): ParameterDict()
+                  (lora_embedding_B): ParameterDict()
+                  (lora_magnitude_vector): ModuleDict()
+                )
+              )
+              (mlp): Gemma4TextMLP(
+                (gate_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (up_proj): Linear(in_features=2816, out_features=2112, bias=False)
+                (down_proj): Linear(in_features=2112, out_features=2816, bias=False)
+                (act_fn): GELUTanh()
+              )
+              (input_layernorm): Gemma4RMSNorm()
+              (post_attention_layernorm): Gemma4RMSNorm()
+              (pre_feedforward_layernorm): Gemma4RMSNorm()
+              (post_feedforward_layernorm): Gemma4RMSNorm()
+              (router): Gemma4TextRouter(
+                (norm): Gemma4RMSNorm()
+                (proj): Linear(in_features=2816, out_features=128, bias=False)
+              )
+              (experts): EPGemma4MoELayer(
+                (expert_lora_dropout): Identity()
+                (act_fn): GELUTanh()
+              )
+              (post_feedforward_layernorm_1): Gemma4RMSNorm()
+              (post_feedforward_layernorm_2): Gemma4RMSNorm()
+              (pre_feedforward_layernorm_2): Gemma4RMSNorm()
+            )
+          )
+          (norm): Gemma4RMSNorm()
+          (rotary_emb): Gemma4TextRotaryEmbedding()
+        )
+        (embed_vision): Gemma4MultimodalEmbedder(
+          (embedding_projection): Linear(in_features=1152, out_features=2816, bias=False)
+          (embedding_pre_projection_norm): Gemma4RMSNorm()
+        )
+      )
+      (lm_head): Linear(in_features=2816, out_features=262144, bias=False)
+    )
+  )
+)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - Total number of parameters (this rank): 25,817,423,152
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - Number of trainable parameters (this rank): 11,489,280
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - Percentage of trainable parameters: 0.04%
+
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -
+===== Model parameter statistics (per rank) =====
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - List of module groups with normalized names:
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.lora_A.default.weight - trainable: 1,351,680 / 1,351,680 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.lora_B.default.weight - trainable: 2,293,760 / 2,293,760 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.lora_A.default.weight - trainable: 1,351,680 / 1,351,680 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.lora_B.default.weight - trainable: 901,120 / 901,120 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.lora_A.default.weight - trainable: 1,126,400 / 1,126,400 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.lora_B.default.weight - trainable: 819,200 / 819,200 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.lora_A.default.weight - trainable: 2,293,760 / 2,293,760 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.lora_B.default.weight - trainable: 1,351,680 / 1,351,680 (100.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.patch_embedder.position_embedding_table - trainable: 0 / 23,592,960 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.patch_embedder.input_proj.weight - trainable: 0 / 884,736 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.self_attn.q_proj.linear.weight - trainable: 0 / 35,831,808 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.self_attn.k_proj.linear.weight - trainable: 0 / 35,831,808 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.self_attn.v_proj.linear.weight - trainable: 0 / 35,831,808 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.self_attn.o_proj.linear.weight - trainable: 0 / 35,831,808 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.self_attn.q_norm.weight - trainable: 0 / 1,944 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.self_attn.k_norm.weight - trainable: 0 / 1,944 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.mlp.gate_proj.linear.weight - trainable: 0 / 133,871,616 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.mlp.up_proj.linear.weight - trainable: 0 / 133,871,616 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.mlp.down_proj.linear.weight - trainable: 0 / 133,871,616 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.input_layernorm.weight - trainable: 0 / 31,104 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.post_attention_layernorm.weight - trainable: 0 / 31,104 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.pre_feedforward_layernorm.weight - trainable: 0 / 31,104 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.vision_tower.encoder.layers.X.post_feedforward_layernorm.weight - trainable: 0 / 31,104 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.embed_tokens.weight - trainable: 0 / 738,197,504 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_proj.base_layer.weight - trainable: 0 / 403,701,760 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.q_norm.weight - trainable: 0 / 8,960 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_norm.weight - trainable: 0 / 8,960 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.k_proj.base_layer.weight - trainable: 0 / 158,597,120 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.v_proj.base_layer.weight - trainable: 0 / 144,179,200 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.self_attn.o_proj.base_layer.weight - trainable: 0 / 403,701,760 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.gate_proj.weight - trainable: 0 / 178,421,760 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.up_proj.weight - trainable: 0 / 178,421,760 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.mlp.down_proj.weight - trainable: 0 / 178,421,760 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.input_layernorm.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.post_attention_layernorm.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.pre_feedforward_layernorm.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.post_feedforward_layernorm.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.router.scale - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.router.per_expert_scale - trainable: 0 / 3,840 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.router.proj.weight - trainable: 0 / 10,813,440 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.experts.gate_up_proj - trainable: 0 / 15,225,323,520 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.experts.down_proj - trainable: 0 / 7,612,661,760 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.post_feedforward_layernorm_1.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.post_feedforward_layernorm_2.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.layers.X.pre_feedforward_layernorm_2.weight - trainable: 0 / 84,480 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.language_model.norm.weight - trainable: 0 / 2,816 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   base_model.model.model.embed_vision.embedding_projection.weight - trainable: 0 / 3,244,032 (0.00%)
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -
+===== Model parameter dtypes =====
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - Parameter dtypes breakdown:
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats -   torch.bfloat16  - total: 25,817,423,152 params, trainable: 11,489,280 (0.04%), memory: 48.09 GB
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - Total parameter memory: 48.09 GB
+12/14/2026 06:49:32 - INFO - halo.callbacks.parameter_stats - ========================================
+
+12/14/2026 06:49:32 - INFO - halo.callbacks.moe_metrics - MoEMetricsCallback: output_router_logits is off and no balancing mode requires it, so no moe/* metrics are emitted (collecting them would add a [B*S, num_experts] tensor per MoE layer per forward and feed the router aux loss into the total loss). Set output_router_logits=true in model_init_kwargs to opt in, or moe_balancing=aux_loss/bias_update for balancing plus metrics.
+
+  0%|          | 0/37 [00:00<?, ?it/s]12/14/2026 06:50:00 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.cross_entropy' for op 'cross_entropy' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+
+  3%|▎         | 1/37 [00:40<24:22, 40.63s/it]
+  5%|▌         | 2/37 [00:40<09:51, 16.89s/it]
+  8%|▊         | 3/37 [00:41<05:15,  9.29s/it]
+ 11%|█         | 4/37 [00:43<03:31,  6.40s/it]
+ 14%|█▎        | 5/37 [00:43<02:13,  4.18s/it]
+ 16%|█▌        | 6/37 [00:43<01:27,  2.83s/it]
+ 19%|█▉        | 7/37 [00:46<01:21,  2.71s/it]
+ 22%|██▏       | 8/37 [00:46<00:55,  1.92s/it]
+ 24%|██▍       | 9/37 [00:46<00:38,  1.39s/it]
+ 27%|██▋       | 10/37 [00:46<00:28,  1.04s/it]
+
+{'loss': '1.923', 'grad_norm': '4.402', 'learning_rate': '8.83e-05', 'parallelism/dp_size': 1, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 1, 'parallelism/grouped_gemm_only': '1', 'num_unmasked_output_tokens_seen': 603, 'num_attended_tokens_seen': '4027', 'entropy': '0.4393', 'mean_token_accuracy': '0.8275', 'epoch': '0.2703'}
+
+ 27%|██▋       | 10/37 [00:47<00:28,  1.04s/it]
+ 30%|██▉       | 11/37 [00:47<00:22,  1.13it/s]
+ 32%|███▏      | 12/37 [00:47<00:17,  1.46it/s]
+ 35%|███▌      | 13/37 [00:47<00:13,  1.83it/s]
+ 38%|███▊      | 14/37 [00:47<00:10,  2.21it/s]
+ 41%|████      | 15/37 [00:48<00:08,  2.60it/s]
+ 43%|████▎     | 16/37 [00:48<00:07,  2.93it/s]
+ 46%|████▌     | 17/37 [00:48<00:06,  3.15it/s]
+ 49%|████▊     | 18/37 [00:48<00:05,  3.35it/s]
+ 51%|█████▏    | 19/37 [00:49<00:05,  3.50it/s]
+ 54%|█████▍    | 20/37 [00:49<00:04,  3.71it/s]
+
+
+{'loss': '1.039', 'grad_norm': '27.75', 'learning_rate': '5e-05', 'parallelism/dp_size': 1, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 1, 'parallelism/grouped_gemm_only': '1', 'num_unmasked_output_tokens_seen': 1031, 'num_attended_tokens_seen': '8692', 'entropy': '0.5245', 'mean_token_accuracy': '0.8224', 'epoch': '0.5405'}
+
+ 54%|█████▍    | 20/37 [00:49<00:04,  3.71it/s]
+ 57%|█████▋    | 21/37 [00:49<00:04,  3.84it/s]
+ 59%|█████▉    | 22/37 [00:49<00:03,  3.99it/s]
+ 62%|██████▏   | 23/37 [00:50<00:03,  4.00it/s]
+ 65%|██████▍   | 24/37 [00:50<00:03,  4.07it/s]
+ 68%|██████▊   | 25/37 [00:50<00:02,  4.16it/s]
+ 70%|███████   | 26/37 [00:50<00:02,  4.11it/s]
+ 73%|███████▎  | 27/37 [00:51<00:02,  4.15it/s]
+ 76%|███████▌  | 28/37 [00:51<00:02,  4.17it/s]
+ 78%|███████▊  | 29/37 [00:51<00:01,  4.08it/s]
+ 81%|████████  | 30/37 [00:51<00:01,  4.16it/s]
+
+{'loss': '0.717', 'grad_norm': '6.958', 'learning_rate': '1.17e-05', 'parallelism/dp_size': 1, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 1, 'parallelism/grouped_gemm_only': '1', 'num_unmasked_output_tokens_seen': 1457, 'num_attended_tokens_seen': '1.259e+04', 'entropy': '0.4459', 'mean_token_accuracy': '0.8732', 'epoch': '0.8108'}
+
+ 81%|████████  | 30/37 [00:51<00:01,  4.16it/s]
+ 84%|████████▍ | 31/37 [00:52<00:01,  4.16it/s]
+ 86%|████████▋ | 32/37 [00:52<00:01,  4.22it/s]
+ 89%|████████▉ | 33/37 [00:52<00:00,  4.27it/s]
+ 92%|█████████▏| 34/37 [00:52<00:00,  4.16it/s]
+ 95%|█████████▍| 35/37 [00:53<00:00,  4.22it/s]
+ 97%|█████████▋| 36/37 [00:53<00:00,  4.20it/s]
+100%|██████████| 37/37 [00:53<00:00,  4.05it/s][INFO|tokenization_utils_base.py:3417] 2026-12-14 06:50:25,793 >> chat template saved in /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37/chat_template.jinja
+[INFO|tokenization_utils_base.py:2154] 2026-12-14 06:50:25,794 >> tokenizer config file saved in /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37/tokenizer_config.json
+[INFO|processing_utils.py:1257] 2026-12-14 06:50:26,039 >> chat template saved in /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37/chat_template.jinja
+[INFO|processing_utils.py:1278] 2026-12-14 06:50:26,041 >> processor saved in /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37/processor_config.json
+12/14/2026 06:50:26 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37
+12/14/2026 06:50:26 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37
+[INFO|trainer.py:2003] 2026-12-14 06:50:26,805 >>
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+
+{'train_runtime': '54.62', 'train_samples_per_second': '0.677', 'train_steps_per_second': '0.677', 'train_loss': '1.088', 'parallelism/dp_size': 1, 'parallelism/ep_size': 1, 'parallelism/num_ep_groups': 1, 'parallelism/grouped_gemm_only': '1', 'num_unmasked_output_tokens_seen': 1838, 'num_attended_tokens_seen': '1.58e+04', 'entropy': '0.3924', 'mean_token_accuracy': '0.8766', 'epoch': '1'}
+
+100%|██████████| 37/37 [00:54<00:00,  4.05it/s]
+100%|██████████| 37/37 [00:54<00:00,  1.48s/it]
+12/14/2026 06:50:26 - INFO - halo.trainers.distributed_trainer - ✓ Released 30 DeepEP layers, freed 0 buffers
+12/14/2026 06:50:26 - INFO - halo.entrypoints.script - SFT training completed successfully!
+{'checkpoint': '/mnt/halo/checkpoints/gemma4-ja-final-20261214/sft-reproduce/training/checkpoint-37', 'original_sha256': 'e00f208e72c7aab65a740fcf0f50c77df4e55786cc11e72854748cb323ef5566', 'rerun_sha256': '823307131c1d600f5b5eaa8a028109ce65e208484fd0255b972afa9de6dfe4ff'}
+[modal-client] 2026-12-14T15:50:46+0900 Timed out waiting for final app logs.
+✓ App completed. View run at
+https://modal.com/apps/hawkyofkn5365/main/ap-iygNBib1SupS4JLVTDXzPH
