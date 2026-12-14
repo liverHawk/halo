@@ -107,15 +107,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/liverHawk/gemma-4-26b-a4b-ja-length-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/ft_gemma_length/sft.yaml"            # path of the Halo config you trained with
   command: "bash competition/ft_gemma_length/train.sh sft /tmp/halo-gemma-length-sft"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/liverHawk/gemma-4-ja-length-editing"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/ft_gemma_length/generate.py"      # path of the code that generated it
   generated_with: ["Hugging Face: google/gemma-4-26B-A4B-it@4d7ae4984b7db7de8f8457170b3f1a419ee76d52", "OpenRouter: openai/gpt-4.1-mini", "Codex: gpt-6.2-sol"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash competition/ft_gemma_length/evaluate.sh MODEL_OR_base /tmp/halo-gemma-length-eval 42"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: "competition/ft_gemma_length/data/eval.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_data: "https://huggingface.co/datasets/liverHawk/gemma-4-ja-length-editing/resolve/2747ab38281134b8ada33cb3e39b2c4c925d4a05/eval.jsonl"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 

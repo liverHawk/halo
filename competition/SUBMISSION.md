@@ -29,6 +29,8 @@ bash competition/ft_gemma_length/train.sh sft /tmp/halo-gemma-length-sft
 
 The B200 cold-cache run took 3 min 14 s including the Modal app lifetime. To evaluate the submitted PEFT adapter, set `OPENROUTER_API_KEY` and run `bash competition/ft_gemma_length/evaluate.sh ADAPTER_OR_base /tmp/halo-gemma-length-eval 42`. The raw predictions, judgments and scoring keys are under `competition/ft_gemma_length/results`.
 
+[LoRA adapter](https://huggingface.co/liverHawk/gemma-4-26b-a4b-ja-length-lora) · [Training and evaluation data](https://huggingface.co/datasets/liverHawk/gemma-4-ja-length-editing)
+
 ## Sources and limits
 
 The experiment uses pretrained Gemma from Google and synthetic Japanese passages. The frozen set has 24 passages of 304 to 348 characters. Exact-length success fell with the selected adapter. The SFT replay produced a different adapter hash.
